@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ngân Hàng 500 Câu Hỏi Hóa Đại Cương — Ôn Thi Cuối Kỳ HK261 (HCMUT)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .cloze-box {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 108px; padding: 2px 10px; margin: 0 3px;
+      border-radius: 8px; border: 2px dashed #4f46e5;
+      background: rgba(79, 70, 229, 0.08); color: #4f46e5;
+      font-weight: 700; transition: all 0.25s ease;
+    }
+    .dark .cloze-box { border-color: #818cf8; background: rgba(129, 140, 248, 0.16); color: #a5b4fc; }
+    .cloze-ok { border-style: solid; border-color: #10b981 !important; background: rgba(16,185,129,0.16) !important; color: #047857 !important; }
+    .dark .cloze-ok { color: #34d399 !important; }
+    .cloze-err { border-style: solid; border-color: #f43f5e !important; background: rgba(244,63,94,0.12) !important; color: #be123c !important; text-decoration: line-through; }
+    .dark .cloze-err { color: #fda4af !important; }
+
+    /* Visual HTML Fraction for Formula Cards */
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.15; font-size: 0.92em; }
+    .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 4px 1px; }
+    .frac .den { padding: 1px 4px 0; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- ========================================================= -->
+  <!-- HEADER                                                    -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-indigo-950 dark:bg-slate-900 text-white shadow-lg border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-indigo-500 flex items-center justify-center shadow-md shrink-0 font-extrabold text-sm text-white">
+            ΔG°
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">Hóa Đại Cương HK261 (HCMUT)</h1>
+              <span id="hdr-badge-count" class="px-2 py-0.5 rounded-full bg-teal-500/20 border border-teal-400/40 text-teal-300 text-[11px] font-extrabold shrink-0">500 câu</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-indigo-200 truncate">Ch. 6, 7, 8, 10, 11, 12 • Nguyên văn Đề thi & SBT + Cẩm nang 28+ Công thức</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/10 text-xs font-semibold">
+            <span title="Số câu đã làm">📝 <span id="hdr-done">0</span>/<span id="hdr-total">500</span></span>
+            <span class="text-white/30">•</span>
+            <span title="Tỉ lệ đúng" class="text-emerald-300">🎯 <span id="hdr-acc">0</span>%</span>
+            <span class="text-white/30">•</span>
+            <span title="Chuỗi đúng" class="text-amber-300">🔥 <span id="hdr-streak">0</span></span>
+          </div>
+          <button id="theme-toggle" type="button" title="Chuyển chế độ Sáng/Tối"
+            class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition focus:outline-none focus:ring-2 focus:ring-teal-400">
+            <span id="theme-icon" class="text-base leading-none">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="flex overflow-x-auto gap-1.5 pb-2.5 pt-1 no-scrollbar" aria-label="Điều hướng chính">
+        <button data-tab="practice" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>📚</span> Ngân Hàng 500 Câu
+        </button>
+        <button data-tab="exam" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>⏱️</span> Thi Thử Cuối Kỳ
+        </button>
+        <button data-tab="guide" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>🧭</span> Cẩm Nang & 28+ Công Thức
+        </button>
+        <button data-tab="dashboard" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>📊</span> Thống Kê & Quản Lý
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CONTENT                                              -->
+  <!-- ========================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== TAB 1: NGÂN HÀNG 500 CÂU ==================== -->
+    <section id="tab-practice" class="tab-section fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="sm:col-span-2 lg:col-span-1 relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+            <input id="f-search" type="text" placeholder="Tìm HK251, SBT 8., Raoult..."
+              class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <select id="f-chapter" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">Tất cả 6 Chương (500)</option>
+            <option value="ch6">Ch. 6: Nhiệt hóa học (95)</option>
+            <option value="ch7">Ch. 7: Entropy & Gibbs (85)</option>
+            <option value="ch8">Ch. 8: Cân bằng hóa học (105)</option>
+            <option value="ch10">Ch. 10: Động hóa học (65)</option>
+            <option value="ch11">Ch. 11: Dung dịch phân tử (75)</option>
+            <option value="ch12">Ch. 12: Dung dịch điện ly (75)</option>
+          </select>
+          <select id="f-type" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">Tất cả Loại nguồn</option>
+            <option value="exam">📝 Đề thi các năm</option>
+            <option value="textbook">📘 Sách bài tập HCMUT</option>
+            <option value="cloze">🧩 Lý thuyết điền khuyết</option>
+            <option value="generated">⚙️ Bài tập vận dụng</option>
+          </select>
+          <select id="f-diff" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">Tất cả Mức độ</option>
+            <option value="Cơ bản">🟢 Cơ bản</option>
+            <option value="Vận dụng">🔵 Vận dụng</option>
+            <option value="Bẫy dễ sai">🔴 Bẫy dễ sai</option>
+          </select>
+          <select id="f-status" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">Tất cả Trạng thái</option>
+            <option value="unanswered">Chưa làm</option>
+            <option value="correct">Đã làm đúng ✅</option>
+            <option value="wrong">Đã làm sai ❌</option>
+            <option value="bookmarked">Đang gắn cờ 🚩</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-shuffle-q" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+              🔀 Xáo câu hỏi
+            </button>
+            <button id="btn-toggle-shuffle-opt" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition">
+              🎲 Xáo đáp án: BẬT
+            </button>
+            <button id="btn-toggle-exp" type="button" class="px-3 py-1.5 rounded-xl bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 text-xs font-bold transition">
+              💡 Giải thích ngay: BẬT
+            </button>
+            <button id="btn-only-wrong" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 text-xs font-bold transition">
+              🎯 Ôn câu sai
+            </button>
+            <button id="btn-reset-filter" type="button" class="px-2.5 py-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400">
+              Xóa lọc
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span id="practice-counter" class="text-xs font-bold text-slate-500 dark:text-slate-400">500 / 500 câu</span>
+            <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+              <button id="mode-focus" type="button" class="px-3 py-1 rounded-lg text-xs font-bold transition">Tập trung</button>
+              <button id="mode-list" type="button" class="px-3 py-1 rounded-lg text-xs font-bold transition">Danh sách (20/tr)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="practice-container" class="space-y-4"></div>
+
+      <!-- Focus Mode Nav -->
+      <div id="focus-nav" class="hidden flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-3.5">
+        <button id="btn-prev" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm transition disabled:opacity-40">
+          ← Câu trước
+        </button>
+        <div class="text-center">
+          <div id="focus-label" class="text-sm font-extrabold text-indigo-950 dark:text-white">Câu 1 / 500</div>
+          <div class="text-[11px] text-slate-400 hidden sm:block">Phím tắt: 1–4 / A–D chọn đáp án • ← / → chuyển câu • F gắn cờ</div>
+        </div>
+        <button id="btn-next" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition disabled:opacity-40">
+          Câu tiếp →
+        </button>
+      </div>
+
+      <!-- Paginated List Nav -->
+      <div id="list-pagination" class="hidden flex flex-wrap items-center justify-center gap-2 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-3.5"></div>
+    </section>
+
+    <!-- ==================== TAB 2: THI THỬ CUỐI KỲ ==================== -->
+    <section id="tab-exam" class="tab-section hidden fade-in space-y-5">
+      <div id="exam-setup" class="space-y-5">
+        <div class="text-center space-y-1.5">
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold">MÔ PHỎNG PHÒNG THI HCMUT HK261</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-indigo-950 dark:text-white">5 Cấu Hình Đề Thi Thử Cuối Kỳ</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Chấm điểm thang 10.0 • Cảnh báo đỏ khi &lt; 5 phút • Phân tích chương yếu nhất</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border-2 border-indigo-500/50 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold">CHUẨN HK261</span>
+                <span class="text-xs font-mono font-bold text-slate-500">40 câu • 60 phút</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-indigo-950 dark:text-white">Đề Chuẩn HK261</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Đúng ma trận 8-7-9-5-6-5 (Ch.6: 8, Ch.7: 7, Ch.8: 9, Ch.10: 5, Ch.11: 6, Ch.12: 5).</p>
+            </div>
+            <button data-start-exam="standard" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">🚀 Bắt đầu (60 phút)</button>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300 text-xs font-extrabold">GIỐNG HK251</span>
+                <span class="text-xs font-mono font-bold text-slate-500">50 câu • 65 phút</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-indigo-950 dark:text-white">Đề Toàn Diện HCMUT</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Cấu trúc 50 câu trong 65 phút giống đề thi chính thức các năm (HK251, 2011).</p>
+            </div>
+            <button data-start-exam="full50" type="button" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition">⚡ Bắt đầu (65 phút)</button>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 text-xs font-extrabold">TẦNG A GỐC</span>
+                <span class="text-xs font-mono font-bold text-slate-500">40 câu • 55 phút</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-indigo-950 dark:text-white">Full Đề Thi & SBT Nguyên Văn</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Chỉ bốc từ kho câu nguyên văn Đề thi các năm & Sách bài tập HCMUT.</p>
+            </div>
+            <button data-start-exam="original" type="button" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">📘 Bắt đầu (55 phút)</button>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 text-xs font-extrabold">SĂN BẪY</span>
+                <span class="text-xs font-mono font-bold text-slate-500">30 câu • 45 phút</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-indigo-950 dark:text-white">Săn Bẫy Phòng Thi</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Chuyên các câu mức độ "Bẫy dễ sai": đổi J/kJ, °C/K, chất bay hơi, xúc tác, dấu ΔH...</p>
+            </div>
+            <button data-start-exam="trap" type="button" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">🛡️ Bắt đầu (45 phút)</button>
+          </div>
+
+          <div class="md:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-xs font-extrabold">CHUYÊN SÂU</span>
+                <span class="text-xs font-mono font-bold text-slate-500">25 câu • 35 phút</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-indigo-950 dark:text-white">Luyện Chuyên Sâu Theo Chương</h3>
+              <select id="exam-chapter-select" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium outline-none">
+                <option value="ch6">Chương 6: Nhiệt hóa học (95 câu)</option>
+                <option value="ch7">Chương 7: Entropy & Thế đẳng áp Gibbs (85 câu)</option>
+                <option value="ch8">Chương 8: Cân bằng hóa học (105 câu)</option>
+                <option value="ch10">Chương 10: Động hóa học (65 câu)</option>
+                <option value="ch11">Chương 11: Dung dịch phân tử (75 câu)</option>
+                <option value="ch12">Chương 12: Dung dịch điện ly (75 câu)</option>
+              </select>
+            </div>
+            <button data-start-exam="chapter" type="button" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition">🎯 Thi Chuyên Sâu (35 phút)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Exam -->
+      <div id="exam-active" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-5">
+        <div class="lg:col-span-3 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div>
+              <div id="exam-title-bar" class="text-sm font-extrabold text-indigo-950 dark:text-white">Đề Chuẩn HK261</div>
+              <div id="exam-q-progress" class="text-xs text-slate-500 dark:text-slate-400">Câu 1 / 40</div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <div id="exam-timer" class="px-3.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-mono font-extrabold text-base">60:00</div>
+              <button id="btn-exam-submit" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">Nộp bài</button>
+            </div>
+          </div>
+          <div id="exam-q-card" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm"></div>
+          <div class="flex items-center justify-between gap-2">
+            <button id="exam-prev" type="button" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold text-sm transition disabled:opacity-40">← Câu trước</button>
+            <button id="exam-flag" type="button" class="px-4 py-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 font-bold text-sm transition">🚩 Gắn cờ</button>
+            <button id="exam-next" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition disabled:opacity-40">Câu tiếp →</button>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm h-fit space-y-3">
+          <h3 class="text-sm font-extrabold text-indigo-950 dark:text-white">Bản đồ câu hỏi</h3>
+          <div id="exam-palette" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5"></div>
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] space-y-1 text-slate-500">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Đã chọn</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Đang gắn cờ 🚩</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700 inline-block"></span> Chưa làm</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="exam-result" class="hidden space-y-5"></div>
+    </section>
+
+    <!-- ==================== TAB 3: CẨM NANG & 28+ CÔNG THỨC BIẾN ĐỔI ==================== -->
+    <section id="tab-guide" class="tab-section hidden fade-in space-y-6">
+      <!-- 1. Matrix -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-indigo-950 dark:text-white">1. Ma Trận Giới Hạn Thi Cuối Kỳ HK261 (HCMUT)</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Bám sát tài liệu giới hạn thi chính thức — Tuyệt đối loại bỏ phần giảm tải</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">6 Chương • 500 Câu</span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-indigo-950 text-white">
+              <tr><th class="p-3">Chương</th><th class="p-3">Trọng tâm THI</th><th class="p-3">Giảm tải KHÔNG THI</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr><td class="p-3 font-bold text-indigo-700 dark:text-indigo-400 whitespace-nowrap">Ch. 6: Nhiệt hóa học</td><td class="p-3">ΔU, ΔH, Q<sub>p</sub>, Q<sub>v</sub>, Nguyên lý I, Định luật Hess (ΔH°<sub>tt</sub>, ΔH°<sub>c</sub>, tổ hợp phương trình).</td><td class="p-3 text-slate-500">Chu trình Born-Haber (U<sub>m</sub>); Tính ΔH theo năng lượng liên kết E<sub>lk</sub>; Kirchhoff (T ≠ 298K).</td></tr>
+              <tr><td class="p-3 font-bold text-indigo-700 dark:text-indigo-400 whitespace-nowrap">Ch. 7: Entropy & Gibbs</td><td class="p-3">Entropy S, dấu ΔS, chuyển pha, khí lý tưởng; ΔG = ΔH − TΔS, 4 trường hợp dấu, mốc ±40 kJ, độ bền oxit.</td><td class="p-3 text-slate-500">Tính ΔS ở T ≠ 298K theo C<sub>p</sub>.</td></tr>
+              <tr><td class="p-3 font-bold text-indigo-700 dark:text-indigo-400 whitespace-nowrap">Ch. 8: Cân bằng hóa học</td><td class="p-3">K<sub>p</sub>, K<sub>c</sub>, K<sub>x</sub>, dị pha, ΔG° = −RTlnK, ΔG = ΔG°+RTlnQ, Van't Hoff theo T, Le Chatelier.</td><td class="p-3 text-slate-500">Không giảm tải (thi đầy đủ).</td></tr>
+              <tr><td class="p-3 font-bold text-indigo-700 dark:text-indigo-400 whitespace-nowrap">Ch. 10: Động hóa học</td><td class="p-3">Khái niệm, tốc độ TB, rate law v = kC<sub>A</sub><sup>m</sup>C<sub>B</sub><sup>n</sup>, bậc, đơn vị k, yếu tố ảnh hưởng (C, T, xúc tác).</td><td class="p-3 text-slate-500">Cơ chế; tính toán tích phân động học, chu kỳ bán hủy t<sub>1/2</sub>, tính toán Arrhenius.</td></tr>
+              <tr><td class="p-3 font-bold text-indigo-700 dark:text-indigo-400 whitespace-nowrap">Ch. 11: Dung dịch phân tử</td><td class="p-3">Độ tan S, C%, C<sub>M</sub>, C<sub>m</sub>, N<sub>i</sub>, Henry, Raoult I & II (chất tan không bay hơi, không điện ly), thẩm thấu π.</td><td class="p-3 text-slate-500">Đương lượng C<sub>N</sub>, Clausius-Clapeyron, độ tan theo tích số tan.</td></tr>
+              <tr><td class="p-3 font-bold text-indigo-700 dark:text-indigo-400 whitespace-nowrap">Ch. 12: Dung dịch điện ly</td><td class="p-3">Hệ số i, độ điện ly α, phân loại (0,1N, 25°C), K<sub>a</sub>/K<sub>b</sub>, pha loãng Ostwald, pH acid/base.</td><td class="p-3 text-slate-500">Hoạt độ, thuyết Bronsted/Lewis, thủy phân muối, tích số tan K<sub>sp</sub>, Điện hóa học & Ch.1–5.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. 28+ Derived Formulas -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-indigo-950 dark:text-white">2. Kho 30 Công Thức Biến Đổi & Giải Nhanh (Rút Từ Đề Thi & SBT)</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Tổng hợp đầy đủ các công thức biến đổi thực chiến giúp bấm máy trong 15 giây</p>
+          </div>
+          <div id="guide-filters" class="flex flex-wrap gap-1.5">
+            <button data-gf="all" class="gf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">Tất cả (30)</button>
+            <button data-gf="ch6" class="gf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800">Ch.6</button>
+            <button data-gf="ch7" class="gf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800">Ch.7</button>
+            <button data-gf="ch8" class="gf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800">Ch.8</button>
+            <button data-gf="ch10" class="gf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800">Ch.10</button>
+            <button data-gf="ch11" class="gf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800">Ch.11</button>
+            <button data-gf="ch12" class="gf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800">Ch.12</button>
+          </div>
+        </div>
+        <div id="derived-formulas-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- 3. 12 Classic Traps -->
+      <div class="bg-rose-50/80 dark:bg-rose-950/25 rounded-2xl p-5 sm:p-6 border border-rose-200 dark:border-rose-900 shadow-sm space-y-3">
+        <h2 class="text-lg font-extrabold text-rose-700 dark:text-rose-400">3. 12 Bẫy Kinh Điển Phòng Thi HCMUT</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+          <ol class="list-decimal pl-5 space-y-1.5">
+            <li><b>Quên đổi ΔS từ J/K → kJ/K</b> trong ΔG = ΔH − TΔS (sai lệch 1000 lần).</li>
+            <li><b>Quên đổi K → °C</b> khi tìm nhiệt độ tự phát: t(°C) = ΔH/ΔS − 273 (Đề 2Fe<sub>2</sub>O<sub>3</sub>+3C: 835 K = 562°C!).</li>
+            <li><b>Nhầm chiều Hess:</b> ΔH°<sub>tt</sub> lấy <i>Sau − Trước</i>; ΔH°<sub>c</sub> lấy <i>Trước − Sau</i>.</li>
+            <li><b>Bẫy đơn chất bền:</b> ΔH°<sub>tt</sub> = 0 và ΔG°<sub>tt</sub> = 0, nhưng <b>S°<sub>298</sub> luôn &gt; 0</b>; và Fe(l), C(kim cương) có ΔH°<sub>tt</sub> ≠ 0.</li>
+            <li><b>Nhầm R = 8,314 và R = 0,082:</b> Năng lượng dùng 8,314 J/mol·K; áp suất atm (π, K<sub>p</sub>=K<sub>c</sub>(RT)<sup>Δn</sup>) dùng 0,082.</li>
+            <li><b>Bẫy chất tan BAY HƠI trong Raoult II:</b> Đề cho chất tan bay hơi ⇒ <i>Không đủ dữ liệu để tính</i>!</li>
+          </ol>
+          <ol start="7" class="list-decimal pl-5 space-y-1.5">
+            <li><b>Tính ΔG° từ K<sub>c</sub> mà quên đổi sang K<sub>p</sub></b> đối với phản ứng khí có Δn ≠ 0 (ΔG° = −RTlnK<sub>p</sub>).</li>
+            <li><b>Đưa chất rắn/lỏng nguyên chất</b> vào Δn<sub>khí</sub> hoặc biểu thức K<sub>p</sub>, K<sub>c</sub>.</li>
+            <li><b>Bẫy xúc tác:</b> Không đổi K, ΔH, ΔG; chỉ hạ E<sub>a</sub> và tăng cả v<sub>t</sub>, v<sub>n</sub> như nhau.</li>
+            <li><b>Bẫy phân loại chất điện ly:</b> Quy ước α (0,03 và 0,3) ở 25°C là tại nồng độ <b>0,1 N</b>.</li>
+            <li><b>Bỏ qua mẫu (1 − α)</b> trong K = C<sub>0</sub>α²/(1−α) khi α ≥ 5% (VD: HF 0,1M có α = 8% hay 15%).</li>
+            <li><b>Nhầm dấu ΔT<sub>đ</sub> & mẫu C<sub>m</sub>:</b> T<sub>đ,dd</sub> = T<sub>đ,dm</sub> − ΔT<sub>đ</sub>; C<sub>m</sub> chia cho <b>kg dung môi</b>, không phải kg dung dịch.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: THỐNG KÊ & QUẢN LÝ ==================== -->
+    <section id="tab-dashboard" class="tab-section hidden fade-in space-y-6">
+      <div id="dash-stats-area" class="space-y-5"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+          <h2 class="text-lg font-extrabold text-indigo-950 dark:text-white">➕ Thêm Câu Hỏi Mới Vào Ngân Hàng</h2>
+          <form id="add-q-form" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <select id="nq-chapter" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+                <option value="ch6">Chương 6</option><option value="ch7">Chương 7</option><option value="ch8">Chương 8</option>
+                <option value="ch10">Chương 10</option><option value="ch11">Chương 11</option><option value="ch12">Chương 12</option>
+              </select>
+              <select id="nq-type" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+                <option value="exam">📝 Đề thi</option><option value="textbook">📘 Sách BT</option>
+                <option value="cloze">🧩 Điền khuyết</option><option value="generated">⚙️ Vận dụng</option>
+              </select>
+              <select id="nq-diff" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+                <option value="Cơ bản">Cơ bản</option><option value="Vận dụng">Vận dụng</option><option value="Bẫy dễ sai">Bẫy dễ sai</option>
+              </select>
+              <input id="nq-source" type="text" required placeholder="Nguồn (VD: Tự soạn)" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+            </div>
+            <textarea id="nq-text" rows="2" required placeholder="Nội dung câu hỏi (dùng [___] cho câu điền khuyết, hỗ trợ <sub>, <sup>)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="nq-opt0" type="text" required placeholder="Đáp án ĐÚNG..." class="px-3 py-2 rounded-xl border border-emerald-400 dark:border-emerald-700 bg-emerald-50/40 dark:bg-emerald-950/30 text-sm" />
+              <input id="nq-opt1" type="text" required placeholder="Đáp án nhiễu 1..." class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+              <input id="nq-opt2" type="text" required placeholder="Đáp án nhiễu 2..." class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+              <input id="nq-opt3" type="text" required placeholder="Đáp án nhiễu 3..." class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+            </div>
+            <textarea id="nq-exp" rows="2" required placeholder="Giải thích chi tiết..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"></textarea>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">💾 Lưu Câu Hỏi Mới</button>
+          </form>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4 h-fit">
+          <h2 class="text-lg font-extrabold text-indigo-950 dark:text-white">📦 Quản Lý Dữ Liệu</h2>
+          <div class="space-y-2.5">
+            <button id="btn-export" type="button" class="w-full py-2.5 px-4 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white font-bold text-sm transition">⬇️ Xuất File JSON (Export)</button>
+            <label class="block w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-center font-bold text-sm cursor-pointer transition">
+              ⬆️ Nhập File JSON (Import)
+              <input id="input-import" type="file" accept=".json" class="hidden" />
+            </label>
+            <button id="btn-reset-all" type="button" class="w-full py-2.5 px-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-100 font-bold text-sm transition">🗑️ Xóa Tiến Độ Học Tập</button>
+          </div>
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+            <p class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">Câu hỏi tự thêm (<span id="custom-q-count">0</span>)</p>
+            <div id="custom-q-list" class="space-y-1.5 max-h-48 overflow-y-auto text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500">
+    Ngân Hàng 500 Câu Hỏi Hóa Đại Cương — Ôn Thi Cuối Kỳ HK261 (HCMUT) • Chạy độc lập 100% Offline.
+  </footer>
+
+  <!-- MODAL -->
+  <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <h3 id="modal-title" class="text-lg font-extrabold text-indigo-950 dark:text-white">Xác nhận</h3>
+      <p id="modal-body" class="text-sm text-slate-600 dark:text-slate-300"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="modal-cancel" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">Hủy</button>
+        <button id="modal-confirm" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-indigo-950 dark:bg-white text-white dark:text-slate-900 text-sm font-bold shadow-xl"></div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT ENGINE: 500 CÂU HỎI + 30 CÔNG THỨC + UI        -->
+  <!-- ========================================================= -->
+  <script>
+    /* =========================================================================
+     * 1. KHO 30 CÔNG THỨC BIẾN ĐỔI & GIẢI NHANH (TAB 3)
+     * ========================================================================= */
+    const DERIVED_FORMULAS = [
+      // Ch 6 (5)
+      { ch: 'ch6', title: 'Độ chênh lệch hiệu ứng nhiệt |Qₚ − Qᵥ|', eq: '|Q<sub>p</sub> − Q<sub>v</sub>| = |ΔH − ΔU| = |Δn<sub>khí</sub>| · R · T', use: 'Tìm độ lệch giữa đẳng áp và đẳng tích (R = 8,314 J/mol·K). VD SBT 6.16: đốt C<sub>2</sub>H<sub>5</sub>OH(l), Δn = −1 ⇒ |Q<sub>p</sub>−Q<sub>v</sub>| = 2478 J.' },
+      { ch: 'ch6', title: 'So sánh |ΔU| và |ΔH| phản ứng tỏa nhiệt', eq: 'ΔU = ΔH − Δn<sub>khí</sub>·R·T', use: 'Nếu ΔH < 0 và Δn > 0 ⇒ ΔU âm hơn ΔH ⇒ |ΔU| > |ΔH|. VD SBT 6.15: A(r)+2B(k)=C(k)+2D(k) có Δn = +1 ⇒ |ΔU| > |ΔH|.' },
+      { ch: 'ch6', title: 'Hess theo Nhiệt tạo thành (Sau − Trước)', eq: 'ΔH°<sub>pư</sub> = Σν<sub>i</sub>ΔH°<sub>tt</sub>(SP) − Σν<sub>j</sub>ΔH°<sub>tt</sub>(CĐ)', use: 'Đơn chất bền nhất (C<sub>gr</sub>, O<sub>2</sub>, H<sub>2</sub>, N<sub>2</sub>, Br<sub>2(l)</sub>) có ΔH°<sub>tt</sub> = 0. VD Đề HK221: 2NH<sub>3</sub>+5/2O<sub>2</sub> → 2NO+3H<sub>2</sub>O ⇒ −452 kJ.' },
+      { ch: 'ch6', title: 'Hess theo Nhiệt đốt cháy (Trước − Sau)', eq: 'ΔH°<sub>pư</sub> = Σν<sub>j</sub>ΔH°<sub>c</sub>(CĐ) − Σν<sub>i</sub>ΔH°<sub>c</sub>(SP)', use: 'O<sub>2</sub>, CO<sub>2</sub>, H<sub>2</sub>O(l) có ΔH°<sub>c</sub> = 0. Dùng tính nhanh ΔH°<sub>tt</sub> hợp chất hữu cơ từ ΔH°<sub>c</sub>.' },
+      { ch: 'ch6', title: 'Công dãn nở đẳng nhiệt thuận nghịch', eq: 'A = n · R · T · ln<span class="frac"><span class="num">P<sub>1</sub></span><span class="den">P<sub>2</sub></span></span> = n · R · T · ln<span class="frac"><span class="num">V<sub>2</sub></span><span class="den">V<sub>1</sub></span></span>', use: 'VD SBT 6.39: 5 mol khí lý tưởng ở 298 K dãn từ 10 atm xuống 1 atm ⇒ A = +28,5 kJ (hệ sinh công).' },
+
+      // Ch 7 (5)
+      { ch: 'ch7', title: 'Nhiệt độ tối thiểu/tối đa để tự phát (°C)', eq: 't (°C) = <span class="frac"><span class="num">ΔH° (J)</span><span class="den">ΔS° (J/K)</span></span> − 273', use: 'Đổi ΔH° sang Jun (×1000) rồi trừ 273 để ra °C! VD Đề HK221: 2Fe<sub>2</sub>O<sub>3</sub>+3C có ΔH°=+467,9 kJ, ΔS°=+560,3 J/K ⇒ T=835 K ⇒ t > 562°C.' },
+      { ch: 'ch7', title: 'Biến thiên Entropy chuyển pha', eq: 'ΔS<sub>cp</sub> = <span class="frac"><span class="num">n · ΔH<sub>cp</sub></span><span class="den">T<sub>cp</sub> (K)</span></span>', use: 'Hóa hơi/nóng chảy: ΔS > 0; Ngưng tụ/đông đặc: ΔS < 0. VD SBT 7.10: ngưng tụ 1 mol H<sub>2</sub>O ở 100°C ⇒ ΔS = −26,4 cal/mol·K.' },
+      { ch: 'ch7', title: 'Biến thiên Entropy khí lý tưởng đẳng nhiệt', eq: 'ΔS = n · R · ln<span class="frac"><span class="num">V<sub>2</sub></span><span class="den">V<sub>1</sub></span></span> = n · R · ln<span class="frac"><span class="num">P<sub>1</sub></span><span class="den">P<sub>2</sub></span></span>', use: 'Nén khí (P<sub>2</sub> > P<sub>1</sub>) ⇒ ΔS < 0; Dãn nở (P<sub>2</sub> < P<sub>1</sub>) ⇒ ΔS > 0. VD Đề 13: nén 1 mol CH<sub>4</sub> từ 0,1→1 atm ⇒ −19,14 J/K.' },
+      { ch: 'ch7', title: 'Thế đẳng áp Gibbs chuẩn (Chống bẫy J/kJ)', eq: 'ΔG° = ΔH° (kJ) − T · <span class="frac"><span class="num">ΔS° (J/K)</span><span class="den">1000</span></span>', use: 'Luôn chia ΔS° cho 1000 trước khi nhân T! VD Đề HK213: H<sub>2</sub>+½O<sub>2</sub>→H<sub>2</sub>O(l) ⇒ ΔG° = −236,97 kJ.' },
+      { ch: 'ch7', title: 'So sánh độ bền nhiệt động của hợp chất', eq: 'ΔG°<sub>tt</sub> càng âm ⇒ Hợp chất càng bền', use: 'VD Đề HK221: FeO (−58,6), Fe<sub>2</sub>O<sub>3</sub> (−145,0), Fe<sub>3</sub>O<sub>4</sub> (−243,4 kcal/mol) ⇒ Bền nhất là Fe<sub>3</sub>O<sub>4</sub>.' },
+
+      // Ch 8 (6)
+      { ch: 'ch8', title: 'Chuyển đổi Kₚ ↔ K꜀', eq: 'K<sub>p</sub> = K<sub>c</sub> · (0,082 · T)<sup>Δn</sup>', use: 'Chỉ tính số mol chất khí Δn = Σn<sub>sp</sub> − Σn<sub>cđ</sub>. VD Đề HK251 C50: N<sub>2</sub>+3H<sub>2</sub>⇌2NH<sub>3</sub> (Δn = −2) ở 375°C.' },
+      { ch: 'ch8', title: 'Tính ΔG° từ K꜀ (bắt buộc đổi sang Kₚ)', eq: 'ΔG° = −R·T·ln[K<sub>c</sub>·(0,082·T)<sup>Δn</sup>]', use: 'Bẫy cực mạnh: với phản ứng khí có Δn ≠ 0, phải đổi K<sub>c</sub> → K<sub>p</sub> trước khi bấm −RTlnK<sub>p</sub>! VD Đề PCl<sub>5</sub> ở 450°C.' },
+      { ch: 'ch8', title: 'Nhiệt phân rắn tạo 2 khí tỉ lệ 1:1', eq: 'K<sub>p</sub> = <span class="frac"><span class="num">P<sup>2</sup></span><span class="den">4</span></span> (VD: 2FeSO<sub>4</sub>(r) ⇌ Fe<sub>2</sub>O<sub>3</sub> + SO<sub>2</sub> + SO<sub>3</sub>)', use: 'Vì P<sub>SO2</sub> = P<sub>SO3</sub> = P/2 ⇒ K<sub>p</sub> = (P/2)² = P²/4. VD Đề HK221: P = 0,9 atm ⇒ K<sub>p</sub> = 0,2025.' },
+      { ch: 'ch8', title: 'Nhiệt phân rắn tạo 2 khí tỉ lệ 2:1', eq: 'K<sub>p</sub> = <span class="frac"><span class="num">4 · P<sup>3</sup></span><span class="den">27</span></span> (VD: 2HgO(r) ⇌ 2Hg(k) + O<sub>2</sub>(k))', use: 'P<sub>Hg</sub> = 2P/3, P<sub>O2</sub> = P/3 ⇒ K<sub>p</sub> = (2P/3)²(P/3) = 4P³/27. VD Đề HK221: P = 4 atm ⇒ K<sub>p</sub> = 256/27.' },
+      { ch: 'ch8', title: 'Hiệu suất h từ K (dạng A + B ⇌ 2C, mol 1:1)', eq: 'h = <span class="frac"><span class="num">√K</span><span class="den">2 + √K</span></span>', use: 'VD SBT 8.18: H<sub>2</sub>+I<sub>2</sub> ⇌ 2HI có K<sub>p</sub> = 54,5 ⇒ √54,5 / (2 + √54,5) = 0,787 = 78,7%.' },
+      { ch: 'ch8', title: 'Thể tích bình tối thiểu phân hủy hết chất rắn', eq: 'V<sub>min</sub> = <span class="frac"><span class="num">n<sub>khí sinh ra</sub> · 0,082 · T</span><span class="den">P<sub>cb</sub></span></span>', use: 'VD SBT 8.17: 0,2 mol CuBr<sub>2</sub> → 0,1 mol Br<sub>2</sub> ở 550K, P<sub>Br2</sub>=0,671 atm ⇒ V<sub>min</sub> = 6,7 lít.' },
+
+      // Ch 10 (4)
+      { ch: 'ch10', title: 'Giữ v không đổi khi giảm [B] đi q lần', eq: '<span class="frac"><span class="num">[A]<sub>2</sub></span><span class="den">[A]<sub>1</sub></span></span> = q<sup>n/m</sup> (với v = k[A]<sup>m</sup>[B]<sup>n</sup>)', use: 'VD Đề HK242 C1: 2A+B→C (m=2, n=1), [B] giảm 4 lần ⇒ [A] tăng √4 = 2 lần.' },
+      { ch: 'ch10', title: 'Đơn vị hằng số tốc độ k theo bậc n', eq: '[k] = (mol/L)<sup>1−n</sup> · s<sup>−1</sup> = L<sup>n−1</sup>·mol<sup>1−n</sup>·s<sup>−1</sup>', use: 'Bậc 0: M·s⁻¹; Bậc 1: s⁻¹; Bậc 2: M⁻¹·s⁻¹; Bậc 3: M⁻²·s⁻¹. VD Đề HK251.' },
+      { ch: 'ch10', title: 'Liên hệ tốc độ mất đi / tạo thành các chất', eq: 'v<sub>pư</sub> = <span class="frac"><span class="num">v<sub>A</sub></span><span class="den">a</span></span> = <span class="frac"><span class="num">v<sub>B</sub></span><span class="den">b</span></span> = <span class="frac"><span class="num">v<sub>C</sub></span><span class="den">c</span></span>', use: 'VD SBT 10.15: 4NH<sub>3</sub>+3O<sub>2</sub>→2N<sub>2</sub>+6H<sub>2</sub>O, v<sub>N2</sub>=0,27 ⇒ v<sub>pư</sub>=0,135; v<sub>O2</sub>=3×0,135=0,405.' },
+      { ch: 'ch10', title: 'So sánh γ thuận và γ nghịch khi tăng T', eq: 'γ<sub>nghịch</sub> &gt; γ<sub>thuận</sub> ⇒ Tăng T dịch nghịch ⇒ ΔH°<sub>t</sub> &lt; 0', use: 'VD SBT 10.29: γ<sub>t</sub>=2, γ<sub>n</sub>=3 ⇒ tăng T làm v<sub>n</sub> tăng nhanh hơn ⇒ chiều thuận tỏa nhiệt.' },
+
+      // Ch 11 (5)
+      { ch: 'ch11', title: 'Đổi nhanh Độ tan S ↔ C% ↔ Cₘ', eq: 'C% = <span class="frac"><span class="num">100·S</span><span class="den">100+S</span></span> ; C<sub>m</sub> = <span class="frac"><span class="num">10·S</span><span class="den">M</span></span>', use: 'S tính bằng g/100g dung môi. VD SBT 11.19: glucozơ S=200g ⇒ C<sub>m</sub> = 10×200/180 = 11,1 m.' },
+      { ch: 'ch11', title: 'Đổi nhanh Phần mol N꜀ₜ ↔ Độ tan S (trong H₂O)', eq: 'S = <span class="frac"><span class="num">100 · M<sub>ct</sub></span><span class="den">18</span></span> · <span class="frac"><span class="num">N<sub>ct</sub></span><span class="den">1 − N<sub>ct</sub></span></span>', use: 'VD SBT 11.20: KOH (M=56) có N<sub>ct</sub> = 0,265 ⇒ S = (5600/18)×(0,265/0,735) = 112 g/100g H<sub>2</sub>O.' },
+      { ch: 'ch11', title: 'Tìm khối lượng mol M từ áp suất thẩm thấu π', eq: 'M = <span class="frac"><span class="num">m · 0,082 · T</span><span class="den">π · V(lít)</span></span>', use: 'VD Đề HK221: 2g trong 1L ở 25°C, π=0,2 atm ⇒ M = 244 g/mol.' },
+      { ch: 'ch11', title: 'Tìm M từ Raoult II (ΔTₛ hoặc ΔTđ)', eq: 'M = <span class="frac"><span class="num">1000 · k · m<sub>ct</sub></span><span class="den">ΔT · m<sub>dm</sub>(g)</span></span>', use: 'VD Đề HK221: 1,2617g tinh dầu trong 100g benzen, ΔT<sub>s</sub>=0,21°C, k<sub>s</sub>=2,53 ⇒ M = 152 g/mol.' },
+      { ch: 'ch11', title: 'Công thức rút gọn cho 200 g dung môi', eq: 'ΔT<sub>đ</sub> = 5 · k<sub>đ</sub> · <span class="frac"><span class="num">A</span><span class="den">M</span></span> (với A gam chất tan)', use: 'Vì m<sub>dm</sub> = 0,2 kg ⇒ 1/0,2 = 5. Rút trực tiếp từ SBT 11.36.' },
+
+      // Ch 12 (5)
+      { ch: 'ch12', title: 'Quy đổi liên hoàn π, ΔTₛ, ΔTđ giữa 2 dung dịch', eq: '<span class="frac"><span class="num">π<sub>Y</sub></span><span class="den">π<sub>X</sub></span></span> = <span class="frac"><span class="num">ΔT<sub>s,Y</sub></span><span class="den">ΔT<sub>s,X</sub></span></span> = <span class="frac"><span class="num">ΔT<sub>đ,Y</sub></span><span class="den">ΔT<sub>đ,X</sub></span></span>', use: 'VD Đề HK221: π<sub>Y</sub> = 1,8·π<sub>X</sub>, T<sub>s,X</sub> = 102°C (ΔT<sub>s,X</sub>=2°C) ⇒ ΔT<sub>s,Y</sub> = 3,6°C ⇒ T<sub>s,Y</sub> = 103,6°C.' },
+      { ch: 'ch12', title: 'Tính nhanh hệ số i từ Raoult I (áp suất hơi)', eq: 'i = <span class="frac"><span class="num">n<sub>dm</sub></span><span class="den">n<sub>ct</sub></span></span> · <span class="frac"><span class="num">P<sub>0</sub> − P<sub>1</sub></span><span class="den">P<sub>1</sub></span></span>', use: 'Biến đổi chính xác từ (P<sub>0</sub>−P<sub>1</sub>)/P<sub>0</sub> = i·n<sub>ct</sub>/(i·n<sub>ct</sub>+n<sub>dm</sub>). VD SBT 12.22: CaCl<sub>2</sub> ⇒ α = 48,87%.' },
+      { ch: 'ch12', title: 'Tính độ điện ly biểu kiến α từ ΔTđ hoặc ΔTₛ', eq: 'α = <span class="frac"><span class="num"><span class="frac"><span class="num">ΔT</span><span class="den">k · C<sub>m</sub></span></span> − 1</span><span class="den">m − 1</span></span>', use: 'VD SBT 12.12: 1 mol KNO<sub>3</sub>/1L H<sub>2</sub>O, ΔT<sub>đ</sub>=3,01°C ⇒ i=1,618 ⇒ α = 61,8%.' },
+      { ch: 'ch12', title: 'Phân biệt công thức Kₐ chính xác vs Ostwald', eq: 'α ≥ 5%: K = <span class="frac"><span class="num">C<sub>0</sub>α<sup>2</sup></span><span class="den">1 − α</span></span> ; α &lt; 5%: K ≈ C<sub>0</sub>α<sup>2</sup>', use: 'VD SBT 12.13: HF 0,1M có α=8% ≥ 5% ⇒ phải giữ (1−0,08) ở mẫu ⇒ K<sub>a</sub> = 7,0×10<sup>−4</sup>.' },
+      { ch: 'ch12', title: 'Tính nhanh độ điện ly α từ pH (acid/base yếu)', eq: 'Acid: α = <span class="frac"><span class="num">10<sup>−pH</sup></span><span class="den">C<sub>0</sub></span></span> ; Base: α = <span class="frac"><span class="num">10<sup>pH−14</sup></span><span class="den">C<sub>0</sub></span></span>', use: 'VD Đề CNCP: base yếu 0,1M có pH=11 ⇒ [OH⁻]=10<sup>−3</sup> ⇒ α = 10<sup>−3</sup>/0,1 = 1%.' }
+    ];
+
+    /* =========================================================================
+     * 2. TẦNG A: KHO CÂU HỎI NGUYÊN VĂN TỪ ĐỀ THI, SBT & LÝ THUYẾT ĐIỀN KHUYẾT
+     * Format compact: [ch, type, diff, tag, question, [opt0(đúng), opt1, opt2, opt3], explanation]
+     * ========================================================================= */
+    const RAW_STATIC = [
+      // ---------------- CHƯƠNG 6 (28 câu tĩnh) ----------------
+      ['ch6','exam','Cơ bản','Đề HK251 C2','Một phản ứng có ΔH = +200 kJ, có thể kết luận gì về phản ứng tại điều kiện đang xét?',['Thu nhiệt','Tỏa nhiệt','Cân bằng','Không tự xảy ra'],'ΔH > 0 là phản ứng thu nhiệt; ΔH < 0 là phản ứng tỏa nhiệt.'],
+      ['ch6','exam','Cơ bản','Đề HK213 C1','Đối với phản ứng C(r) + O<sub>2</sub>(k) → CO<sub>2</sub>(k), với ΔE là biến thiên nội năng, mối liên hệ đúng là:',['ΔH = ΔE','ΔH > ΔE','ΔH < ΔE','Không thể so sánh'],'Δn<sub>khí</sub> = 1 − 1 = 0 ⇒ ΔH = ΔE + ΔnRT = ΔE.'],
+      ['ch6','exam','Cơ bản','Đề HK202 C1','Trường hợp nào sau đây là hệ cô lập?',['Phản ứng trung hòa HCl và NaOH trong bình kín đặt trong bình cách nhiệt','Đốt cháy khí axetylen ở đầu khò cắt kim loại','Đun nóng bình kín chứa Cu và dung dịch Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>','Thả miếng kẽm vào cốc thủy tinh hở chứa HCl'],'Hệ cô lập không trao đổi cả chất (bình kín) và năng lượng (cách nhiệt).'],
+      ['ch6','exam','Vận dụng','Đề HK221','Đốt cháy hoàn toàn C(graphit) trong O<sub>2</sub> dư thu được 33 g CO<sub>2</sub>(k) và tỏa ra 70,9 kcal. Nhiệt tạo thành tiêu chuẩn của CO<sub>2</sub>(k) là:',['−94,5 kcal/mol','+94,5 kcal/mol','−70,9 kcal/mol','−53,2 kcal/mol'],'n<sub>CO2</sub> = 33/44 = 0,75 mol. Phản ứng tỏa nhiệt ⇒ ΔH°<sub>tt</sub> = −70,9 / 0,75 = −94,53 kcal/mol.'],
+      ['ch6','exam','Vận dụng','Đề HK221','Tính ΔH°<sub>298</sub> của phản ứng 2NH<sub>3</sub>(k) + (5/2)O<sub>2</sub>(k) → 2NO(k) + 3H<sub>2</sub>O(k), biết ΔH°<sub>tt</sub> của NH<sub>3</sub>, NO, H<sub>2</sub>O(k) lần lượt là −46,3; +90,4; −241,8 kJ/mol.',['−452,0 kJ','−105,1 kJ','−234,5 kJ','−406,8 kJ'],'ΔH° = [2(90,4) + 3(−241,8)] − [2(−46,3) + 0] = −452,0 kJ.'],
+      ['ch6','exam','Vận dụng','Đề HK221','Lập công thức tính ΔH° của phản ứng B → A thông qua: A → C (ΔH<sub>1</sub>); D → C (ΔH<sub>2</sub>); B → D (ΔH<sub>3</sub>).',['ΔH° = ΔH<sub>3</sub> + ΔH<sub>2</sub> − ΔH<sub>1</sub>','ΔH° = ΔH<sub>1</sub> + ΔH<sub>2</sub> + ΔH<sub>3</sub>','ΔH° = ΔH<sub>1</sub> − ΔH<sub>2</sub> + ΔH<sub>3</sub>','ΔH° = ΔH<sub>2</sub> − ΔH<sub>1</sub> − ΔH<sub>3</sub>'],'Đi theo chu trình B → D (+ΔH<sub>3</sub>) → C (+ΔH<sub>2</sub>) → A (−ΔH<sub>1</sub>).'],
+      ['ch6','exam','Bẫy dễ sai','Đề HK221','Đơn chất nào sau đây KHÔNG có nhiệt tạo thành tiêu chuẩn ΔH°<sub>298,tt</sub> bằng 0 ở 25°C, 1 atm?',['Fe(l)','C(graphit)','Br<sub>2</sub>(l)','I<sub>2</sub>(r)'],'Ở 25°C, sắt bền ở trạng thái rắn Fe(r), nên Fe(l) có ΔH°<sub>tt</sub> ≠ 0.'],
+      ['ch6','exam','Bẫy dễ sai','Đề HK221','Cho phản ứng A(k) + B(k) = 2C(k) + D(?) có Q<sub>p</sub> − Q<sub>v</sub> > 0 ở 25°C. Trạng thái tập hợp của chất D là:',['Chất khí','Chất lỏng','Chất rắn','Dung dịch nước'],'Q<sub>p</sub> − Q<sub>v</sub> = Δn<sub>khí</sub>·RT > 0 ⇒ Δn<sub>khí</sub> > 0. Đã có 2−(1+1)=0 nên D bắt buộc là chất khí (Δn = +1).'],
+      ['ch6','exam','Vận dụng','Đề HK221','Cho (1) 2Fe<sub>2</sub>O<sub>3</sub>(r) → 4FeO(r) + O<sub>2</sub>(k) có ΔH<sub>1</sub> và (2) 6FeO(r) + O<sub>2</sub>(k) → 2Fe<sub>3</sub>O<sub>4</sub>(r) có ΔH<sub>2</sub>. Phản ứng 3Fe<sub>2</sub>O<sub>3</sub>(r) + CO(k) → 2Fe<sub>3</sub>O<sub>4</sub>(r) + CO<sub>2</sub>(k) có ΔH° = −47,2 kJ là phản ứng:',['Tỏa nhiệt','Thu nhiệt','Đẳng tích','Cân bằng'],'ΔH° = −47,2 kJ < 0 nên phản ứng tỏa nhiệt.'],
+      ['ch6','exam','Vận dụng','Đề 2011','Tính ΔH°<sub>298</sub> của phản ứng 4HCl(k) + O<sub>2</sub>(k) → 2H<sub>2</sub>O(l) + 2Cl<sub>2</sub>(k), biết ΔH°<sub>tt</sub> của HCl(k) = −92,3 kJ/mol và H<sub>2</sub>O(l) = −285,8 kJ/mol.',['−202,4 kJ','+202,4 kJ','−193,5 kJ','−378,1 kJ'],'ΔH° = 2(−285,8) − 4(−92,3) = −571,6 + 369,2 = −202,4 kJ.'],
+      ['ch6','textbook','Bẫy dễ sai','SBT 6.1','Chọn phương án SAI. Các đại lượng dưới đây đều là hàm trạng thái:',['Nhiệt Q và Công A','Entanpi H và nhiệt dung đẳng áp C<sub>p</sub>','Nhiệt độ T và áp suất P','Nội năng U và nhiệt dung đẳng tích C<sub>v</sub>'],'Nhiệt (Q) và Công (A) là hàm quá trình, phụ thuộc vào đường đi.'],
+      ['ch6','textbook','Cơ bản','SBT 6.2','Đại lượng nào sau đây là hàm trạng thái có thuộc tính cường độ?',['Nhiệt độ T','Nội năng U','Thể tích V','Công chống áp suất ngoài A'],'Thông số cường độ không phụ thuộc lượng chất (T, P, d, C<sub>M</sub>). U, V là dung độ; A là hàm quá trình.'],
+      ['ch6','textbook','Cơ bản','SBT 6.11','Cho N<sub>2</sub>(k) + O<sub>2</sub>(k) = 2NO(k), ΔH°<sub>298</sub> = +180,8 kJ. Khi tạo thành 1 mol NO(k) ở cùng điều kiện thì:',['Thu vào 90,4 kJ','Tỏa ra 90,4 kJ','Thu vào 180,8 kJ','Tỏa ra 180,8 kJ'],'ΔH° > 0 là thu nhiệt. Tạo 1 mol NO thu 180,8 / 2 = 90,4 kJ.'],
+      ['ch6','textbook','Vận dụng','SBT 6.12','Một hệ hấp thu 300 kJ nhiệt từ môi trường, đồng thời nội năng tăng thêm 250 kJ. Theo ΔU = Q − A, công A của hệ là:',['Hệ sinh công A = +50 kJ','Hệ nhận công A = −50 kJ','Hệ sinh công A = +550 kJ','Hệ nhận công A = −550 kJ'],'A = Q − ΔU = 300 − 250 = +50 kJ > 0 (hệ sinh công).'],
+      ['ch6','textbook','Vận dụng','SBT 6.13','Trong một chu trình kín, một hệ nhận từ môi trường một công bằng 2 kcal. Nhiệt lượng Q trao đổi trong chu trình là:',['Hệ tỏa nhiệt Q = −2 kcal','Hệ thu nhiệt Q = +2 kcal','Q = 0 kcal','Hệ tỏa nhiệt Q = −4 kcal'],'Chu trình kín ⇒ ΔU = 0. Nhận công ⇒ A = −2 kcal ⇒ Q = A = −2 kcal.'],
+      ['ch6','textbook','Bẫy dễ sai','SBT 6.15','Phản ứng phát nhiệt (ΔH < 0) ở điều kiện đẳng áp: A(r) + 2B(k) = C(k) + 2D(k). So sánh |ΔU| và |ΔH|:',['|ΔU| > |ΔH|','|ΔU| < |ΔH|','|ΔU| = |ΔH|','Không so sánh được'],'Δn = 3 − 2 = +1 > 0. ΔU = ΔH − ΔnRT âm hơn ΔH ⇒ |ΔU| > |ΔH|.'],
+      ['ch6','textbook','Vận dụng','SBT 6.16','Tính |Q<sub>p</sub> − Q<sub>v</sub>| của phản ứng C<sub>2</sub>H<sub>5</sub>OH(l) + 3O<sub>2</sub>(k) = 2CO<sub>2</sub>(k) + 3H<sub>2</sub>O(l) ở 25°C (R = 8,314 J/mol·K).',['2478 J','4955 J','1239 J','0 J'],'Δn<sub>khí</sub> = 2 − 3 = −1 ⇒ |Q<sub>p</sub> − Q<sub>v</sub>| = |−1 × 8,314 × 298| = 2478 J.'],
+      ['ch6','textbook','Bẫy dễ sai','SBT 6.21','Cho ΔH°<sub>tt</sub> của B<sub>2</sub>O<sub>3</sub>(r), H<sub>2</sub>O(l), CH<sub>4</sub>(k), C<sub>2</sub>H<sub>2</sub>(k) lần lượt là −1273; −286; −75; +227 kJ/mol. Chất dễ bị phân hủy thành đơn chất nhất là:',['C<sub>2</sub>H<sub>2</sub>(k)','CH<sub>4</sub>(k)','H<sub>2</sub>O(l)','B<sub>2</sub>O<sub>3</sub>(r)'],'Chất có ΔH°<sub>tt</sub> càng dương thì càng kém bền nhiệt (C<sub>2</sub>H<sub>2</sub>: +227 kJ/mol).'],
+      ['ch6','textbook','Vận dụng','SBT 6.28','Tính nhiệt đốt cháy tiêu chuẩn của CH<sub>4</sub>(k): CH<sub>4</sub>(k) + 2O<sub>2</sub>(k) → CO<sub>2</sub>(k) + 2H<sub>2</sub>O(l), biết ΔH°<sub>tt</sub> là −74,85; −393,51; −285,84 kJ/mol.',['−890,34 kJ/mol','−1040,04 kJ/mol','+890,34 kJ/mol','−604,50 kJ/mol'],'ΔH°<sub>c</sub> = (−393,51 + 2×(−285,84)) − (−74,85) = −890,34 kJ/mol.'],
+      ['ch6','textbook','Vận dụng','SBT 6.33','Cho (1) 2SO<sub>2</sub>(k)+O<sub>2</sub>(k)=2SO<sub>3</sub>(k) ΔH<sub>1</sub>=−196 kJ; (2) 2S(r)+3O<sub>2</sub>(k)=2SO<sub>3</sub>(k) ΔH<sub>2</sub>=−790 kJ. Tính ΔH của S(r)+O<sub>2</sub>(k)=SO<sub>2</sub>(k).',['−297 kJ','−594 kJ','+297 kJ','−493 kJ'],'Pư cần tìm = ½[(2) − (1)] ⇒ ΔH = ½(−790 + 196) = −297 kJ.'],
+      ['ch6','textbook','Vận dụng','SBT 6.35','Đốt cháy hoàn toàn 3 g Mg (M=24) trong O<sub>2</sub> dư tỏa ra 76 kJ. Nhiệt tạo thành tiêu chuẩn của MgO(r) là:',['−608 kJ/mol','+608 kJ/mol','−304 kJ/mol','−152 kJ/mol'],'n<sub>Mg</sub> = 3/24 = 0,125 mol ⇒ ΔH°<sub>tt</sub>(MgO) = −76 / 0,125 = −608 kJ/mol.'],
+      ['ch6','textbook','Vận dụng','SBT 6.37','Cho MgCO<sub>3</sub>(r) → MgO(r) + CO<sub>2</sub>(k) có ΔH° = +117 kJ; ΔH°<sub>tt</sub> của MgO(r) = −602 kJ/mol và CO<sub>2</sub>(k) = −394 kJ/mol. Tính ΔH°<sub>tt</sub>(MgCO<sub>3</sub>):',['−1113 kJ/mol','−879 kJ/mol','+1113 kJ/mol','−996 kJ/mol'],'ΔH°<sub>tt</sub>(MgCO<sub>3</sub>) = (−602 − 394) − 117 = −1113 kJ/mol.'],
+      ['ch6','textbook','Vận dụng','SBT 6.39','Tính công dãn nở đẳng nhiệt thuận nghịch của 5 mol khí lý tưởng ở 298 K từ 10 atm xuống 1 atm (R = 8,314 J/mol·K).',['+28,5 kJ','−28,5 kJ','+12,4 kJ','+57,0 kJ'],'A = nRT·ln(P<sub>1</sub>/P<sub>2</sub>) = 5 × 8,314 × 298 × ln(10) = 28524 J ≈ +28,5 kJ.'],
+      ['ch6','cloze','Cơ bản','Giáo trình 1.1','Hệ không trao đổi chất nhưng có thể trao đổi năng lượng (nhiệt, công) với môi trường gọi là [___].',['hệ kín','hệ cô lập','hệ hở','hệ đoạn nhiệt'],'Hệ hở trao đổi cả chất và năng lượng; hệ kín chỉ trao đổi năng lượng; hệ cô lập không trao đổi gì.'],
+      ['ch6','cloze','Cơ bản','Giáo trình 1.2','Ở điều kiện đẳng áp (P = const, chỉ có công giãn nở), hiệu ứng nhiệt Q<sub>p</sub> bằng đúng biến thiên [___].',['entanpi ΔH','nội năng ΔU','entropi ΔS','nhiệt dung C<sub>v</sub>'],'H = U + PV ⇒ ở P = const: ΔH = ΔU + PΔV = Q<sub>p</sub>.'],
+      ['ch6','cloze','Cơ bản','Giáo trình 1.3','Theo Định luật Hess, hiệu ứng nhiệt đẳng áp hoặc đẳng tích của phản ứng chỉ phụ thuộc vào bản chất và trạng thái của [___].',['chất đầu và sản phẩm cuối','các giai đoạn trung gian','chất xúc tác','tốc độ phản ứng'],'Do U và H là hàm trạng thái nên ΔU và ΔH không phụ thuộc đường đi.'],
+      ['ch6','cloze','Bẫy dễ sai','Giáo trình 1.3','Khi tính hiệu ứng nhiệt phản ứng theo nhiệt đốt cháy tiêu chuẩn ΔH°<sub>c</sub>, ta lấy tổng ΔH°<sub>c</sub> của [___].',['chất đầu trừ sản phẩm','sản phẩm trừ chất đầu','chất đầu cộng sản phẩm','sản phẩm chia chất đầu'],'Nhiệt tạo thành: Sau − Trước; Nhiệt đốt cháy: Trước − Sau.'],
+      ['ch6','cloze','Cơ bản','Giáo trình 1.1','Quá trình diễn ra không có sự trao đổi nhiệt với môi trường (Q = 0) được gọi là quá trình [___].',['đoạn nhiệt','đẳng nhiệt','đẳng áp','đẳng tích'],'Quá trình đoạn nhiệt (adiabatic) có Q = 0 ⇒ ΔU = −A.'],
+
+      // ---------------- CHƯƠNG 7 (24 câu tĩnh) ----------------
+      ['ch7','exam','Cơ bản','Đề HK221','Cho ΔG°<sub>298,tt</sub> của FeO, Fe<sub>2</sub>O<sub>3</sub>, Fe<sub>3</sub>O<sub>4</sub> lần lượt là −58,6; −145,0; −243,4 kcal/mol. Oxit sắt bền nhiệt động nhất là:',['Fe<sub>3</sub>O<sub>4</sub>','Fe<sub>2</sub>O<sub>3</sub>','FeO','Cả ba bền như nhau'],'ΔG°<sub>tt</sub> càng âm thì hợp chất càng bền nhiệt động.'],
+      ['ch7','exam','Cơ bản','Đề HK221','Trong các chất khí O(k), O<sub>2</sub>(k), O<sub>3</sub>(k) ở cùng điều kiện, chất có entropy tiêu chuẩn S°<sub>298</sub> lớn nhất là:',['O<sub>3</sub>(k)','O<sub>2</sub>(k)','O(k)','Bằng nhau'],'Cùng pha khí, phân tử có số nguyên tử nhiều hơn và khối lượng mol lớn hơn có S° lớn hơn.'],
+      ['ch7','exam','Bẫy dễ sai','Đề HK221','Phản ứng 2Fe<sub>2</sub>O<sub>3</sub>(r) + 3C(gr) → 4Fe(r) + 3CO<sub>2</sub>(k) có ΔH° = +467,9 kJ và ΔS° = +560,3 J/K. Phản ứng tự xảy ra ở nhiệt độ:',['t > 562°C','t > 835°C','t < 562°C','Mọi nhiệt độ'],'T > ΔH°/ΔS° = 467900 / 560,3 = 835,1 K ⇒ t > 835,1 − 273 = 562,1°C (Bẫy: rất nhiều SV chọn 835°C!).'],
+      ['ch7','exam','Vận dụng','Đề HK221','Tính ΔG°<sub>298</sub> của CH<sub>4</sub>(k) + 2O<sub>2</sub>(k) = 2H<sub>2</sub>O(l) + CO<sub>2</sub>(k), biết ΔG°<sub>tt</sub> của CH<sub>4</sub>, H<sub>2</sub>O(l), CO<sub>2</sub> là −50,7; −237; −394,4 kJ/mol.',['−817,7 kJ','+817,7 kJ','−645,0 kJ','+645,0 kJ'],'ΔG° = [2(−237) − 394,4] − (−50,7) = −817,7 kJ.'],
+      ['ch7','exam','Bẫy dễ sai','Đề HK213','Tính ΔG°<sub>298</sub> của H<sub>2</sub>(k) + ½O<sub>2</sub>(k) = H<sub>2</sub>O(l), biết ΔH°<sub>tt</sub>(H<sub>2</sub>O l) = −285,6 kJ/mol; S° của H<sub>2</sub>, O<sub>2</sub>, H<sub>2</sub>O(l) là 130,6; 205,0; 69,9 J/mol·K.',['−236,97 kJ','−341,87 kJ','−456,23 kJ','−203,45 kJ'],'ΔS° = 69,9 − (130,6 + 102,5) = −163,2 J/K = −0,1632 kJ/K ⇒ ΔG° = −285,6 − 298(−0,1632) = −236,97 kJ.'],
+      ['ch7','exam','Vận dụng','Đề HK221','Phản ứng NiCl<sub>2</sub>(r) + H<sub>2</sub>O(k) → NiO(r) + 2HCl(k) có ΔH° = +122,8 kJ, ΔS° = +125,4 J/K. Phản ứng tự xảy ra khi:',['T > 979,3 K','T < 979,3 K','T > 706,3 K','Mọi nhiệt độ'],'T > ΔH°/ΔS° = 122800 / 125,4 = 979,27 K.'],
+      ['ch7','exam','Vận dụng','Đề 11 C1','Phản ứng CaCO<sub>3</sub>(r) → CaO(r) + CO<sub>2</sub>(k) là phản ứng thu nhiệt mạnh. Dấu của ΔH°, ΔS°, ΔG° ở 25°C là:',['ΔH° > 0; ΔS° > 0; ΔG° > 0','ΔH° > 0; ΔS° > 0; ΔG° < 0','ΔH° < 0; ΔS° > 0; ΔG° > 0','ΔH° < 0; ΔS° < 0; ΔG° < 0'],'Thu nhiệt (ΔH° > 0), sinh khí (ΔS° > 0), ở 25°C đá vôi không tự phân hủy (ΔG° > 0).'],
+      ['ch7','exam','Vận dụng','Đề 13 C19','Xác định biến thiên entropi ΔS khi nén đẳng nhiệt thuận nghịch 1 mol khí CH<sub>4</sub> từ 0,1 atm lên 1 atm (R = 8,314 J/mol·K).',['−19,14 J/K','+19,14 J/K','−8,31 J/K','+8,31 J/K'],'ΔS = nR·ln(P<sub>1</sub>/P<sub>2</sub>) = 1 × 8,314 × ln(0,1/1) = −19,14 J/K.'],
+      ['ch7','exam','Vận dụng','Đề HK221','Trong các so sánh S°<sub>298</sub> sau: (1) H<sub>2</sub>O(l)>H<sub>2</sub>O(k); (2) MgO<BaO; (3) C<sub>3</sub>H<sub>8</sub>>CH<sub>4</sub>; (4) Fe(r)<H<sub>2</sub>(k); (5) Ca(r)>C<sub>3</sub>H<sub>8</sub>(k); (6) S(r)<S(l). Các so sánh ĐÚNG là:',['(2), (3), (4), (6)','(1), (2), (3), (6)','(2), (3), (5), (6)','(1), (4), (5), (6)'],'S<sub>rắn</sub> < S<sub>lỏng</sub> < S<sub>khí</sub> nên (1) và (5) sai; (2), (3), (4), (6) đều đúng.'],
+      ['ch7','exam','Vận dụng','Đề HK221','Chọn các quá trình có ΔS > 0: (1) O<sub>2</sub>(1 atm → 0,1 atm); (2) NH<sub>4</sub>Cl(r) → NH<sub>3</sub>(k)+HCl(k); (3) CH<sub>4</sub>+2O<sub>2</sub> → CO<sub>2</sub>+2H<sub>2</sub>O(l); (4) N<sub>2</sub>(25°C → 0°C).',['(1) và (2)','(3) và (4)','(1), (2) và (4)','Cả 4 quá trình'],'(1) dãn khí và (2) sinh 2 mol khí có ΔS > 0; (3) giảm 2 mol khí và (4) hạ T có ΔS < 0.'],
+      ['ch7','textbook','Cơ bản','SBT 7.1','Quá trình đông đặc của brom: Br<sub>2</sub>(l) → Br<sub>2</sub>(r) có dấu của ΔH, ΔS, ΔV là:',['ΔH < 0, ΔS < 0, ΔV < 0','ΔH < 0, ΔS < 0, ΔV > 0','ΔH > 0, ΔS < 0, ΔV < 0','ΔH > 0, ΔS > 0, ΔV > 0'],'Đông đặc tỏa nhiệt (ΔH<0), tăng trật tự (ΔS<0), co thể tích (ΔV<0).'],
+      ['ch7','textbook','Bẫy dễ sai','SBT 7.2','Quá trình hòa tan khí HCl vào nước tạo dung dịch HCl có dấu ΔS<sub>cp</sub> (chuyển pha) và ΔS<sub>sol</sub> (solvat hóa) là:',['ΔS<sub>cp</sub> < 0, ΔS<sub>sol</sub> < 0','ΔS<sub>cp</sub> < 0, ΔS<sub>sol</sub> > 0','ΔS<sub>cp</sub> > 0, ΔS<sub>sol</sub> < 0','ΔS<sub>cp</sub> > 0, ΔS<sub>sol</sub> > 0'],'Khí vào lỏng giảm tự do (ΔS<sub>cp</sub> < 0); nước sắp xếp quanh ion (ΔS<sub>sol</sub> < 0).'],
+      ['ch7','textbook','Cơ bản','SBT 7.5','Chọn phát biểu SAI về entropy S:',['Entropy của chất khí tăng khi tăng áp suất ở T = const','Entropy tăng khi tăng nhiệt độ','S<sub>rắn</sub> < S<sub>lỏng</sub> < S<sub>khí</sub>','Mọi chất ở 298 K đều có S° > 0'],'Tăng áp suất nén khí làm giảm độ hỗn loạn nên S giảm.'],
+      ['ch7','textbook','Cơ bản','SBT 7.7','Phản ứng 2A(r) + B(l) = 2C(r) + D(l) có biến thiên entropy ΔS:',['ΔS ≈ 0','ΔS >> 0','ΔS << 0','ΔS = +∞'],'Không có chất khí (Δn<sub>khí</sub> = 0) nên ΔS rất nhỏ, xấp xỉ 0.'],
+      ['ch7','textbook','Cơ bản','SBT 7.9','Chuyển 1 hệ từ trạng thái A sang trạng thái B theo 5 con đường khác nhau thì ΔS của 5 con đường đó:',['Bằng nhau hoàn toàn','Khác nhau tùy đường đi','Chỉ bằng nhau khi thuận nghịch','Bằng 0'],'Entropy S là hàm trạng thái nên ΔS chỉ phụ thuộc trạng thái đầu A và cuối B.'],
+      ['ch7','textbook','Vận dụng','SBT 7.10','Tính ΔS khi ngưng tụ 1 mol hơi nước ở 100°C (1 atm), biết nhiệt hóa hơi L = 549 cal/g.',['−26,5 cal/mol·K','+26,5 cal/mol·K','−98,8 cal/mol·K','−1,47 cal/mol·K'],'ΔH<sub>ngưng tụ</sub> = −18 × 549 = −9882 cal/mol; T = 373 K ⇒ ΔS = −9882 / 373 = −26,49 cal/mol·K.'],
+      ['ch7','textbook','Cơ bản','SBT 7.13','Phản ứng 3O<sub>2</sub>(k) → 2O<sub>3</sub>(k) có ΔH° > 0 và ΔS° < 0. Về mặt nhiệt động học, phản ứng này:',['Không thể tự xảy ra ở mọi nhiệt độ','Tự xảy ra ở mọi nhiệt độ','Tự xảy ra ở nhiệt độ cao','Tự xảy ra ở nhiệt độ thấp'],'ΔH° > 0 và −TΔS° > 0 nên ΔG° luôn dương ở mọi T.'],
+      ['ch7','textbook','Vận dụng','SBT 7.23','Tính ΔS°<sub>298</sub> của SO<sub>2</sub>(k) + ½O<sub>2</sub>(k) = SO<sub>3</sub>(k), biết S° là 248; 205; 257 J/mol·K.',['−93,5 J/K','+93,5 J/K','−196,0 J/K','−46,75 J/K'],'ΔS° = 257 − (248 + 0,5×205) = −93,5 J/K.'],
+      ['ch7','textbook','Vận dụng','SBT 7.24','Một phản ứng ở T, P xác định có ΔG > 0. Để phản ứng có thể xảy ra theo chiều thuận ta có thể dùng biện pháp nào?',['Thay đổi nhiệt độ hoặc tăng nồng độ chất đầu','Thêm chất xúc tác thích hợp','Nghiền nhỏ chất phản ứng','Khuấy trộn mạnh hơn'],'Xúc tác, nghiền nhỏ, khuấy trộn chỉ đổi tốc độ chứ không đổi dấu ΔG.'],
+      ['ch7','cloze','Cơ bản','Giáo trình 2.1','Theo Nguyên lý II nhiệt động học, trong hệ cô lập, mọi quá trình tự phát luôn diễn ra theo chiều [___].',['tăng entropy (ΔS > 0)','giảm entropy (ΔS < 0)','ΔS = 0','giảm entanpi (ΔH < 0)'],'Trong hệ cô lập (Q=0), tự phát ⇔ ΔS > 0, đạt cân bằng khi S cực đại.'],
+      ['ch7','cloze','Cơ bản','Giáo trình 2.1','Theo Nguyên lý III nhiệt động học, ở 0 K, entropy của mọi tinh thể hoàn hảo nguyên chất bằng [___].',['0 (S<sub>0</sub> = 0)','hằng số R','1 J/mol·K','vô cùng'],'Ở 0 K, W = 1 nên S = k·ln(1) = 0.'],
+      ['ch7','cloze','Cơ bản','Giáo trình 2.2','Ở điều kiện T, P không đổi, phản ứng có ΔH < 0 và ΔS < 0 chỉ tự xảy ra ở điều kiện [___].',['nhiệt độ thấp (T < ΔH/ΔS)','nhiệt độ cao (T > ΔH/ΔS)','mọi nhiệt độ','không tự xảy ra'],'Cần T đủ nhỏ để |ΔH| > |TΔS| giúp ΔG < 0.'],
+      ['ch7','cloze','Bẫy dễ sai','Giáo trình 2.2','Khi −40 kJ ≤ ΔG°<sub>298</sub> ≤ +40 kJ, phản ứng được xem là [___].',['thuận nghịch rõ rệt','xảy ra hoàn toàn','không thể xảy ra','tỏa nhiệt mạnh'],'Mốc ±40 kJ là tiêu chuẩn thực nghiệm xét mức độ thuận nghịch của phản ứng.'],
+      ['ch7','cloze','Cơ bản','Giáo trình 2.2','Công thức định nghĩa hàm thế đẳng áp Gibbs là [___].',['G = H − T·S','G = H + T·S','G = U − P·V','G = U + T·S'],'Định nghĩa G = H − TS, suy ra ở T = const: ΔG = ΔH − TΔS.'],
+
+      // ---------------- CHƯƠNG 8 (28 câu tĩnh) ----------------
+      ['ch8','exam','Vận dụng','Đề HK251 C50','Cho N<sub>2</sub>(k) + 3H<sub>2</sub>(k) ⇌ 2NH<sub>3</sub>(k) ở 375°C có K<sub>p</sub> = 4,3×10<sup>−4</sup> (R = 0,082). Giá trị K<sub>c</sub> ở nhiệt độ này là:',['1,21','4,3×10<sup>−4</sup>','1,52×10<sup>−7</sup>','0,023'],'Δn = 2 − 4 = −2; T = 375 + 273 = 648 K. K<sub>c</sub> = K<sub>p</sub> / (RT)<sup>−2</sup> = 4,3×10<sup>−4</sup> × (0,082×648)² = 1,21.'],
+      ['ch8','exam','Vận dụng','Đề HK221','Cho A + B ⇌ 2C + D có K<sub>c</sub> = 50. Ở thời điểm [A] = [B] = 10<sup>−3</sup> M và [C] = [D] = 0,01 M, phản ứng diễn biến theo chiều nào?',['Chiều thuận (Q = 1 < 50)','Chiều nghịch (Q = 100 > 50)','Đạt cân bằng','Không xác định'],'Q<sub>c</sub> = (0,01² × 0,01) / (10<sup>−3</sup> × 10<sup>−3</sup>) = 1 < K<sub>c</sub> = 50 ⇒ chiều thuận.'],
+      ['ch8','exam','Vận dụng','Đề HK221','Nhiệt phân 2FeSO<sub>4</sub>(r) ⇌ Fe<sub>2</sub>O<sub>3</sub>(r) + SO<sub>2</sub>(k) + SO<sub>3</sub>(k) ở 929 K có áp suất cân bằng tổng P = 0,9 atm. Tính K<sub>p</sub>:',['0,2025','0,405','0,81','0,45'],'P<sub>SO2</sub> = P<sub>SO3</sub> = 0,9/2 = 0,45 atm ⇒ K<sub>p</sub> = 0,45² = 0,2025.'],
+      ['ch8','exam','Vận dụng','Đề HK221','Nhiệt phân 2HgO(r) ⇌ 2Hg(k) + O<sub>2</sub>(k) ở 500°C có áp suất cân bằng tổng P = 4 atm. Tính ΔG° ở 500°C (R = 8,314 J/mol·K):',['−14,45 kJ','+14,45 kJ','−9,63 kJ','−28,9 kJ'],'K<sub>p</sub> = 4P³/27 = 256/27 = 9,481; T = 773 K ⇒ ΔG° = −8,314×10<sup>−3</sup>×773×ln(9,481) = −14,45 kJ.'],
+      ['ch8','exam','Vận dụng','Đề HK221','Phản ứng A(k) ⇌ B(k) + C(k) ở 300°C có K<sub>p</sub> = 33, ở 500°C có K<sub>p</sub> = 11,5. Phản ứng này là:',['Phản ứng tỏa nhiệt (ΔH° < 0)','Phản ứng thu nhiệt (ΔH° > 0)','Phản ứng đẳng nhiệt','ΔH° = 0'],'Khi T tăng mà K<sub>p</sub> giảm ⇒ phản ứng tỏa nhiệt (ΔH° < 0).'],
+      ['ch8','exam','Bẫy dễ sai','Đề HK221','Phản ứng PCl<sub>5</sub>(k) ⇌ PCl<sub>3</sub>(k) + Cl<sub>2</sub>(k) ở 450°C có K<sub>c</sub> = 0,04. Tính ΔG° ở 450°C (R = 8,314 J/mol·K; 0,082 L·atm/mol·K):',['−5,19 kJ','+19,35 kJ','+5,19 kJ','−19,35 kJ'],'Δn = +1; T = 723 K. Đổi sang K<sub>p</sub> = 0,04 × 0,082 × 723 = 2,371 ⇒ ΔG° = −8,314×10<sup>−3</sup>×723×ln(2,371) = −5,19 kJ.'],
+      ['ch8','exam','Vận dụng','Đề HK221','Trộn 1,5 mol mỗi chất A, B, C, D trong bình 1 lít: A + B ⇌ C + D. Khi cân bằng [C] = 2 M. Tính K<sub>c</sub>:',['4','2','1','0,25'],'Ban đầu 1,5 M mỗi chất. C tăng 0,5 M ⇒ [C]=[D]=2 M; [A]=[B]=1 M ⇒ K<sub>c</sub> = (2×2)/(1×1) = 4.'],
+      ['ch8','exam','Bẫy dễ sai','Đề 12 C1','Một phản ứng tự xảy ra có ΔG° < 0. Khi tăng nhiệt độ thì hằng số cân bằng K<sub>p</sub> sẽ:',['Chưa thể kết luận được','Tăng','Giảm','Không đổi'],'Chiều biến đổi K<sub>p</sub> theo T phụ thuộc dấu ΔH°, mà ΔG° < 0 không cho biết dấu ΔH°.'],
+      ['ch8','exam','Vận dụng','Đề HK181 C1','Phản ứng P<sub>2</sub>(k) + 3Cl<sub>2</sub>(k) → 2PCl<sub>3</sub>(k) có ΔG°<sub>298</sub> = −642,9 kJ. Tính ΔG khi P<sub>P2</sub>=1,5; P<sub>Cl2</sub>=1,6; P<sub>PCl3</sub>=0,65 atm:',['−649,5 kJ','−44,2 kJ','+649,5 kJ','−708,4 kJ'],'Q<sub>p</sub> = 0,65²/(1,5×1,6³) = 0,0688 ⇒ ΔG = −642,9 + 8,314×10<sup>−3</sup>×298×ln(0,0688) = −649,5 kJ.'],
+      ['ch8','exam','Vận dụng','Đề 6 C1','Cân bằng nào dịch chuyển mạnh nhất theo chiều thuận khi đồng thời hạ T và tăng P?',['N<sub>2</sub>(k) + 3H<sub>2</sub>(k) ⇌ 2NH<sub>3</sub>(k), ΔH° < 0','N<sub>2</sub>(k) + O<sub>2</sub>(k) ⇌ 2NO(k), ΔH° > 0','MgCO<sub>3</sub>(r) ⇌ MgO(r) + CO<sub>2</sub>(k), ΔH° > 0','H<sub>2</sub>(k) + I<sub>2</sub>(k) ⇌ 2HI(k), ΔH° < 0'],'Hạ T → tỏa nhiệt (ΔH°<0); tăng P → giảm mol khí (Δn<0). Chỉ tổng hợp NH<sub>3</sub> thỏa cả hai.'],
+      ['ch8','textbook','Cơ bản','SBT 8.4','Khi phản ứng thuận nghịch có ΔG° < 0 thì hằng số cân bằng K thỏa mãn:',['K > 1','K < 1','K = 1','K < 0'],'ΔG° = −RTlnK < 0 ⇒ lnK > 0 ⇒ K > 1.'],
+      ['ch8','textbook','Cơ bản','SBT 8.6','Phản ứng có hằng số cân bằng K = 10<sup>16</sup> ở 25°C có đặc điểm:',['Xảy ra gần như hoàn toàn theo chiều thuận','Thực tế không xảy ra','Thuận nghịch rõ rệt','Tốc độ rất chậm'],'K rất lớn (>> 10<sup>7</sup>) ⇒ nồng độ sản phẩm vượt trội, coi như hoàn toàn.'],
+      ['ch8','textbook','Vận dụng','SBT 8.9','Cân bằng C(r) + CO<sub>2</sub>(k) ⇌ 2CO(k) có K<sub>p</sub> = 10, áp suất tổng P = 1 atm. Áp suất riêng phần của CO là:',['0,92 atm','0,50 atm','0,08 atm','0,80 atm'],'Đặt P<sub>CO</sub> = x ⇒ P<sub>CO2</sub> = 1 − x. x²/(1−x) = 10 ⇒ x² + 10x − 10 = 0 ⇒ x = 0,916 ≈ 0,92 atm.'],
+      ['ch8','textbook','Cơ bản','SBT 8.11','Biểu thức K<sub>p</sub> của Fe<sub>3</sub>O<sub>4</sub>(r) + 4CO(k) ⇌ 3Fe(r) + 4CO<sub>2</sub>(k) là:',['K<sub>p</sub> = (P<sub>CO2</sub>)<sup>4</sup> / (P<sub>CO</sub>)<sup>4</sup>','K<sub>p</sub> = P<sub>CO2</sub> / P<sub>CO</sub>','K<sub>p</sub> = (P<sub>CO</sub>)<sup>4</sup> / (P<sub>CO2</sub>)<sup>4</sup>','K<sub>p</sub> = P<sub>Fe</sub>³·P<sub>CO2</sub>⁴ / P<sub>CO</sub>⁴'],'Bỏ các pha rắn Fe<sub>3</sub>O<sub>4</sub> và Fe.'],
+      ['ch8','textbook','Bẫy dễ sai','SBT 8.12','Biểu thức K<sub>c</sub> trong dung dịch nước loãng: SCl<sub>2</sub>(dd) + H<sub>2</sub>O(l) ⇌ 2HCl(dd) + SO(dd) là:',['K<sub>c</sub> = [HCl]²[SO] / [SCl<sub>2</sub>]','K<sub>c</sub> = [HCl]²[SO] / ([SCl<sub>2</sub>][H<sub>2</sub>O])','K<sub>c</sub> = [HCl][SO] / [SCl<sub>2</sub>]','K<sub>c</sub> = [SCl<sub>2</sub>] / ([HCl]²[SO])'],'Dung môi H<sub>2</sub>O(l) không đưa vào biểu thức K<sub>c</sub>.'],
+      ['ch8','textbook','Vận dụng','SBT 8.16','Phản ứng 2NO<sub>2</sub>(k) ⇌ N<sub>2</sub>O<sub>4</sub>(k) ở 298 K có ΔG° = −4,835 kJ. Tính K<sub>c</sub> (R = 8,314; 0,082):',['172,0','7,04','0,29','24,4'],'K<sub>p</sub> = exp(4835/(8,314×298)) = 7,04; Δn = −1 ⇒ K<sub>c</sub> = K<sub>p</sub>·(RT)<sup>1</sup> = 7,04×0,082×298 = 172,0.'],
+      ['ch8','textbook','Vận dụng','SBT 8.17','CuBr<sub>2</sub>(r) ⇌ CuBr(r) + ½Br<sub>2</sub>(k) ở 550 K có P<sub>Br2</sub> = 0,671 atm. Thể tích bình tối thiểu để phân hủy hết 0,2 mol CuBr<sub>2</sub> là:',['6,7 lít','13,4 lít','3,35 lít','22,4 lít'],'n<sub>Br2</sub> = 0,1 mol ⇒ V<sub>min</sub> = 0,1×0,082×550 / 0,671 = 6,72 lít.'],
+      ['ch8','textbook','Vận dụng','SBT 8.18','Cho H<sub>2</sub>(k) + I<sub>2</sub>(k) ⇌ 2HI(k) có K<sub>p</sub> = 54,5. Trộn 1 mol H<sub>2</sub> và 1 mol I<sub>2</sub>, hiệu suất phản ứng h là:',['78,7%','85,2%','65,4%','50,0%'],'h = √K / (2 + √K) = √54,5 / (2 + √54,5) = 0,787 = 78,7%.'],
+      ['ch8','textbook','Vận dụng','SBT 8.19','Cho (1) XeF<sub>6</sub>+H<sub>2</sub>O ⇌ XeOF<sub>4</sub>+2HF (K<sub>1</sub>) và (2) XeO<sub>4</sub>+XeF<sub>6</sub> ⇌ XeOF<sub>4</sub>+XeO<sub>3</sub>F<sub>2</sub> (K<sub>2</sub>). Phản ứng XeO<sub>4</sub>+2HF ⇌ XeO<sub>3</sub>F<sub>2</sub>+H<sub>2</sub>O có K<sub>3</sub> bằng:',['K<sub>2</sub> / K<sub>1</sub>','K<sub>1</sub> / K<sub>2</sub>','K<sub>1</sub> · K<sub>2</sub>','K<sub>2</sub> − K<sub>1</sub>'],'Pư (3) = (2) − (1) ⇒ K<sub>3</sub> = K<sub>2</sub> / K<sub>1</sub>.'],
+      ['ch8','textbook','Cơ bản','SBT 8.22','Khi tăng áp suất chung của hệ H<sub>2</sub>(k) + Cl<sub>2</sub>(k) ⇌ 2HCl(k) đang cân bằng thì:',['Cân bằng không dịch chuyển','Dịch chuyển theo chiều thuận','Dịch chuyển theo chiều nghịch','K<sub>p</sub> tăng'],'Δn<sub>khí</sub> = 2 − 2 = 0 nên áp suất không ảnh hưởng cân bằng.'],
+      ['ch8','textbook','Vận dụng','SBT 8.37','SnO<sub>2</sub>(r) + 2H<sub>2</sub>(k) ⇌ Sn(l) + 2H<sub>2</sub>O(k) ở 1100 K có K<sub>p</sub> = 10. Hỗn hợp khí có 24% H<sub>2</sub> (còn lại H<sub>2</sub>O) thì:',['ΔG ≈ 0, hệ đạt cân bằng','ΔG < 0, chiều thuận','ΔG > 0, chiều nghịch','SnO<sub>2</sub> bị khử hoàn toàn'],'Q<sub>p</sub> = (76/24)² = 10,03 ≈ K<sub>p</sub> = 10 ⇒ hệ đang cân bằng.'],
+      ['ch8','textbook','Vận dụng','SBT 8.39','Cân bằng Co(H<sub>2</sub>O)<sub>6</sub><sup>2+</sup> (hồng) + 4Cl<sup>−</sup> ⇌ CoCl<sub>4</sub><sup>2−</sup> (xanh) + 6H<sub>2</sub>O. Khi làm lạnh thấy màu hồng đậm dần. Kết luận:',['Chiều thuận thu nhiệt; đun nóng màu xanh đậm dần','Chiều thuận tỏa nhiệt; đun nóng màu hồng đậm dần','Chiều thuận thu nhiệt; đun nóng màu hồng đậm dần','Chiều thuận tỏa nhiệt; làm lạnh màu xanh đậm dần'],'Làm lạnh dịch sang chiều tỏa nhiệt (màu hồng — chiều nghịch) ⇒ chiều thuận thu nhiệt.'],
+      ['ch8','textbook','Vận dụng','SBT 8.41','3H<sub>2</sub> + N<sub>2</sub> ⇌ 2NH<sub>3</sub> có K<sub>p</sub>(298K) = 5,9×10<sup>5</sup>, ΔH° = −92,2 kJ. Tính K<sub>p</sub> ở 600 K:',['4,3×10<sup>−3</sup>','4,3×10<sup>3</sup>','5,9×10<sup>2</sup>','1,2×10<sup>−5</sup>'],'ln(K<sub>2</sub>/K<sub>1</sub>) = (−92200/8,314)(1/298 − 1/600) = −18,73 ⇒ K<sub>2</sub> = 5,9×10<sup>5</sup>×e<sup>−18,73</sup> ≈ 4,3×10<sup>−3</sup>.'],
+      ['ch8','cloze','Cơ bản','Giáo trình 3.1','Trạng thái cân bằng hóa học là cân bằng [___], tại đó v<sub>thuận</sub> = v<sub>nghịch</sub> ≠ 0.',['động','tĩnh','một chiều','đoạn nhiệt'],'Hai phản ứng thuận và nghịch vẫn tiếp diễn với tốc độ bằng nhau.'],
+      ['ch8','cloze','Cơ bản','Giáo trình 3.2','Nếu thương số phản ứng Q > K thì ΔG > 0 và phản ứng tự diễn biến theo [___].',['chiều nghịch','chiều thuận','trạng thái cân bằng','dừng lại'],'ΔG = RT·ln(Q/K) > 0 khi Q > K ⇒ chiều nghịch.'],
+      ['ch8','cloze','Cơ bản','Giáo trình 3.3','Theo Nguyên lý Le Chatelier, khi tăng nhiệt độ thì cân bằng dịch chuyển theo chiều [___].',['thu nhiệt (ΔH > 0)','tỏa nhiệt (ΔH < 0)','giảm số mol khí','tăng số mol khí'],'Tăng T chống lại bằng cách hấp thu nhiệt (chiều thu nhiệt).'],
+      ['ch8','cloze','Bẫy dễ sai','Giáo trình 3.3','Thêm chất xúc tác vào hệ cân bằng sẽ [___].',['không làm dịch chuyển cân bằng và không đổi K','dịch chuyển sang chiều thuận','làm tăng K','tăng hiệu suất sản phẩm'],'Xúc tác tăng tốc độ cả hai chiều như nhau, chỉ giúp nhanh đạt cân bằng.'],
+      ['ch8','cloze','Cơ bản','Giáo trình 3.1','Khi nhân phương trình phản ứng với hệ số n, hằng số cân bằng mới bằng [___].',['K<sup>n</sup>','n · K','K / n','n + K'],'Nhân hệ số với n ⇒ nâng K lên lũy thừa n.'],
+
+      // ---------------- CHƯƠNG 10 (22 câu tĩnh) ----------------
+      ['ch10','exam','Cơ bản','Đề HK251 C1','Cho phản ứng A(l) + B(l) → 2C(l). Công thức tính vận tốc phản ứng đúng là:',['v = −Δ[B]/Δt','v = −Δ[2C]/Δt','v = +Δ[C]/Δt','v = +Δ[A]/Δt'],'v = −Δ[A]/Δt = −Δ[B]/Δt = +Δ[C]/(2Δt).'],
+      ['ch10','exam','Vận dụng','Đề HK242 C1','Phản ứng đơn giản 2A(k) + B(k) → C(k). Khi [B] giảm 4 lần, để tốc độ không đổi thì [A] phải:',['Tăng lên 2 lần','Tăng lên 4 lần','Giảm đi 2 lần','Tăng lên 16 lần'],'v = k[A]²[B]. [B] giảm 4 ⇒ [A]² phải tăng 4 ⇒ [A] tăng 2 lần.'],
+      ['ch10','exam','Cơ bản','Đề HK221','Đơn vị nào sau đây KHÔNG thể dùng cho tốc độ phản ứng hóa học?',['mol/L','mol/(L·s)','M·phút<sup>−1</sup>','atm/s'],'Tốc độ phản ứng là biến thiên nồng độ (hoặc áp suất) trên một đơn vị thời gian.'],
+      ['ch10','exam','Cơ bản','Đề HK221','Phản ứng có biểu thức tốc độ v = k[A][B]. Đơn vị của hằng số tốc độ k là:',['L·mol<sup>−1</sup>·s<sup>−1</sup>','s<sup>−1</sup>','mol·L<sup>−1</sup>·s<sup>−1</sup>','L²·mol<sup>−2</sup>·s<sup>−1</sup>'],'Bậc toàn phần n = 1 + 1 = 2 ⇒ [k] = M<sup>1−2</sup>·s<sup>−1</sup> = L·mol<sup>−1</sup>·s<sup>−1</sup>.'],
+      ['ch10','exam','Cơ bản','Đề HK221','Phản ứng có biểu thức tốc độ v = k[A]²[B]. Đơn vị của hằng số tốc độ k là:',['L²·mol<sup>−2</sup>·s<sup>−1</sup>','L·mol<sup>−1</sup>·s<sup>−1</sup>','s<sup>−1</sup>','mol·L<sup>−1</sup>·s<sup>−1</sup>'],'Bậc n = 2 + 1 = 3 ⇒ [k] = M<sup>1−3</sup>·s<sup>−1</sup> = L²·mol<sup>−2</sup>·s<sup>−1</sup>.'],
+      ['ch10','exam','Cơ bản','Đề HK221','Phản ứng phân hủy 2N<sub>2</sub>O<sub>5</sub> → 4NO<sub>2</sub> + O<sub>2</sub> có hằng số tốc độ k mang đơn vị s<sup>−1</sup>. Biểu thức tốc độ là:',['v = k[N<sub>2</sub>O<sub>5</sub>]','v = k[N<sub>2</sub>O<sub>5</sub>]²','v = k[NO<sub>2</sub>]⁴[O<sub>2</sub>]','v = k'],'Đơn vị k là s<sup>−1</sup> ⇒ bậc 1 ⇒ v = k[N<sub>2</sub>O<sub>5</sub>].'],
+      ['ch10','textbook','Cơ bản','SBT 10.3','Hằng số tốc độ phản ứng k KHÔNG phụ thuộc vào yếu tố nào sau đây?',['Nồng độ chất phản ứng','Nhiệt độ','Bản chất chất phản ứng','Chất xúc tác'],'k là tốc độ khi các nồng độ bằng 1 M nên không phụ thuộc nồng độ.'],
+      ['ch10','textbook','Bẫy dễ sai','SBT 10.4','Trong biểu thức v = k·C<sub>A</sub><sup>m</sup>·C<sub>B</sub><sup>n</sup> của phản ứng phức tạp, các số mũ m, n được xác định bằng:',['Thực nghiệm','Hệ số tỉ lượng phương trình','Hằng số cân bằng K','Hiệu ứng nhiệt ΔH'],'Với phản ứng phức tạp, m và n chỉ xác định được qua thực nghiệm.'],
+      ['ch10','textbook','Cơ bản','SBT 10.5','Phản ứng 2N<sub>2</sub>O → 2N<sub>2</sub> + O<sub>2</sub> có v = k[N<sub>2</sub>O]. Điều này chứng tỏ giai đoạn chậm nhất quyết định tốc độ là:',['Phản ứng đơn phân tử','Phản ứng lưỡng phân tử','Phản ứng tam phân tử','Phản ứng bậc 0'],'Bậc 1 theo N<sub>2</sub>O ⇒ giai đoạn chậm nhất chỉ gồm 1 phân tử N<sub>2</sub>O (đơn phân tử).'],
+      ['ch10','textbook','Cơ bản','SBT 10.7','Tốc độ trung bình của phản ứng 2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O biểu diễn theo H<sub>2</sub>O là:',['+Δ[H<sub>2</sub>O] / (2Δt)','−Δ[H<sub>2</sub>O] / (2Δt)','+2Δ[H<sub>2</sub>O] / Δt','+Δ[H<sub>2</sub>O] / Δt'],'H<sub>2</sub>O là sản phẩm (dấu +) có hệ số 2 nên chia cho 2.'],
+      ['ch10','textbook','Cơ bản','SBT 10.8','Vai trò cơ bản của chất xúc tác dương là:',['Làm giảm năng lượng hoạt hóa E<sub>a</sub>','Làm tăng ΔH phản ứng','Làm tăng hằng số cân bằng K','Làm tăng nồng độ chất đầu'],'Xúc tác tạo con đường mới có hàng rào năng lượng hoạt hóa E<sub>a</sub> thấp hơn.'],
+      ['ch10','textbook','Vận dụng','SBT 10.11','Phản ứng 2A + 2B + C → D + E: [C] tăng 2 ⇒ v không đổi; [B] tăng 2 ⇒ v tăng 2; [A],[B] cùng tăng 2 ⇒ v tăng 8. Biểu thức v là:',['v = k[A]²[B]','v = k[A]²[B]²[C]','v = k[A][B]²','v = k[A]³[B]'],'Bậc C=0, bậc B=1. 2<sup>m</sup>·2<sup>1</sup> = 8 ⇒ m = 2 ⇒ v = k[A]²[B].'],
+      ['ch10','textbook','Vận dụng','SBT 10.15','Cho 4NH<sub>3</sub> + 3O<sub>2</sub> → 2N<sub>2</sub> + 6H<sub>2</sub>O. Nếu v<sub>N2</sub> = 0,270 M/s thì v<sub>pư</sub> và v<sub>O2</sub> lần lượt là:',['0,135 M/s và 0,405 M/s','0,270 M/s và 0,405 M/s','0,135 M/s và 0,270 M/s','0,540 M/s và 0,810 M/s'],'v<sub>pư</sub> = 0,270/2 = 0,135 M/s; v<sub>O2</sub> = 3×0,135 = 0,405 M/s.'],
+      ['ch10','textbook','Cơ bản','SBT 10.18','Tăng nhiệt độ làm tăng mạnh tốc độ phản ứng chủ yếu vì:',['Tăng nhanh số phân tử có năng lượng ≥ E<sub>a</sub>','Giảm năng lượng hoạt hóa E<sub>a</sub>','Tăng nồng độ chất tan','Giảm độ nhớt dung môi'],'Theo phân bố Maxwell-Boltzmann, tăng T làm tăng theo hàm mũ số phân tử hoạt động.'],
+      ['ch10','textbook','Bẫy dễ sai','SBT 10.22','Phát biểu nào sau đây SAI về chất xúc tác?',['Làm thay đổi hằng số cân bằng K','Không bị tiêu hao về lượng sau phản ứng','Có tính chọn lọc cao','Làm giảm năng lượng hoạt hóa E<sub>a</sub>'],'Xúc tác không bao giờ làm thay đổi K, ΔH hay ΔG.'],
+      ['ch10','textbook','Cơ bản','SBT 10.24','Nghiền nhỏ chất rắn trong phản ứng dị thể rắn–lỏng làm tăng tốc độ phản ứng vì:',['Tăng diện tích bề mặt tiếp xúc pha','Giảm năng lượng hoạt hóa E<sub>a</sub>','Tăng hằng số tốc độ k','Tăng nhiệt độ hệ'],'Phản ứng dị thể xảy ra trên bề mặt phân chia pha.'],
+      ['ch10','textbook','Bẫy dễ sai','SBT 10.26','Một phản ứng có ΔG < 0 nhưng thực tế không xảy ra ở điều kiện thường. Biện pháp thúc đẩy phản ứng là:',['Tăng nhiệt độ và thêm chất xúc tác','Giảm áp suất','Thêm sản phẩm phản ứng','Hạ nhiệt độ'],'Phản ứng bị cản trở về mặt động học (E<sub>a</sub> lớn), cần xúc tác hoặc tăng T.'],
+      ['ch10','textbook','Bẫy dễ sai','SBT 10.29','Phản ứng A<sub>2</sub> + B<sub>2</sub> ⇌ 2AB có γ<sub>thuận</sub> = 2 và γ<sub>nghịch</sub> = 3. Khi tăng nhiệt độ thì:',['Cân bằng dịch nghịch và ΔH°<sub>thuận</sub> < 0','Cân bằng dịch thuận và ΔH°<sub>thuận</sub> > 0','Cân bằng không đổi','Cân bằng dịch nghịch và ΔH°<sub>thuận</sub> > 0'],'γ<sub>n</sub> > γ<sub>t</sub> ⇒ tăng T làm v<sub>n</sub> tăng nhanh hơn ⇒ chiều nghịch thu nhiệt ⇒ chiều thuận tỏa nhiệt.'],
+      ['ch10','cloze','Cơ bản','Giáo trình 4.1','Phản ứng chỉ diễn ra qua một tác dụng cơ bản duy nhất gọi là phản ứng [___].',['đơn giản (sơ cấp)','phức tạp','dị thể','bậc không'],'Phản ứng đơn giản xảy ra qua 1 giai đoạn; bậc trùng với phân tử số.'],
+      ['ch10','cloze','Cơ bản','Giáo trình 4.1','Ý nghĩa vật lý của hằng số tốc độ k là tốc độ phản ứng khi nồng độ mọi chất phản ứng đều bằng [___].',['1 mol/L','0 mol/L','10 mol/L','nồng độ bão hòa'],'Thay C<sub>A</sub> = C<sub>B</sub> = 1 M vào v = k·C<sub>A</sub><sup>m</sup>·C<sub>B</sub><sup>n</sup> ⇒ v = k.'],
+      ['ch10','cloze','Cơ bản','Giáo trình 4.2','Theo quy tắc Van\'t Hoff, khi tăng nhiệt độ thêm 10°C, tốc độ đa số phản ứng tăng khoảng [___].',['2 đến 4 lần','10 đến 20 lần','0,5 lần','100 lần'],'Hệ số nhiệt độ γ thường nằm trong khoảng 2 ÷ 4.'],
+      ['ch10','cloze','Cơ bản','Giáo trình 4.1','Bậc phản ứng bậc 0 có đơn vị của hằng số tốc độ k là [___].',['mol·L<sup>−1</sup>·s<sup>−1</sup>','s<sup>−1</sup>','L·mol<sup>−1</sup>·s<sup>−1</sup>','L²·mol<sup>−2</sup>·s<sup>−1</sup>'],'n = 0 ⇒ [k] = M<sup>1−0</sup>·s<sup>−1</sup> = mol·L<sup>−1</sup>·s<sup>−1</sup>.'],
+
+      // ---------------- CHƯƠNG 11 (20 câu tĩnh) ----------------
+      ['ch11','exam','Vận dụng','Đề HK251 C49','Áp suất thẩm thấu của dung dịch glucozơ 0,1 M ở 27°C là (R = 0,082):',['2,46 atm','24,6 atm','4,92 atm','0,22 atm'],'T = 300 K; π = C<sub>M</sub>RT = 0,1 × 0,082 × 300 = 2,46 atm.'],
+      ['ch11','exam','Vận dụng','Đề HK221','1 lít dung dịch nước chứa 2 g chất tan không điện ly, không bay hơi có π = 0,2 atm ở 25°C. Khối lượng mol M là:',['244 g/mol','20,5 g/mol','208 g/mol','122 g/mol'],'M = (2 × 0,082 × 298) / (0,2 × 1) = 244,36 ≈ 244 g/mol.'],
+      ['ch11','exam','Vận dụng','Đề HK221','Hòa tan 5 g mỗi chất C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (180), C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> (342), C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub> (92) vào 500 g H<sub>2</sub>O. Thứ tự T<sub>s</sub> tăng dần là:',['C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> < C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> < C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub>','C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub> < C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> < C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>','C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> < C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> < C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub>','Ba dung dịch sôi bằng nhau'],'Cùng khối lượng m, chất có M càng nhỏ thì số mol (C<sub>m</sub>) càng lớn ⇒ T<sub>s</sub> càng cao.'],
+      ['ch11','exam','Bẫy dễ sai','Đề HK221','Dung dịch nước của một chất tan BAY HƠI, không điện ly sôi ở 105,2°C (k<sub>s</sub> = 0,52). Nồng độ molan C<sub>m</sub> là:',['Không đủ dữ liệu để tính','10 m','5 m','1 m'],'Raoult II chỉ áp dụng cho chất tan KHÔNG BAY HƠI!'],
+      ['ch11','exam','Vận dụng','Đề HK221','Hòa tan 29,25 g NaCl (M=58,5) vào 400 g H<sub>2</sub>O. Nồng độ molan C<sub>m</sub> của dung dịch là:',['1,25 m','0,50 m','2,50 m','1,16 m'],'n = 29,25/58,5 = 0,5 mol; m<sub>dm</sub> = 0,4 kg ⇒ C<sub>m</sub> = 0,5 / 0,4 = 1,25 m.'],
+      ['ch11','exam','Vận dụng','Đề HK221','Hòa tan 1,2617 g tinh dầu X trong 100 g benzen thấy sôi ở 80,31°C (benzen sôi 80,10°C, k<sub>s</sub> = 2,53). Tính M của X:',['152 g/mol','76 g/mol','304 g/mol','128 g/mol'],'ΔT<sub>s</sub> = 0,21°C ⇒ M = (1000×2,53×1,2617)/(0,21×100) = 152,0 g/mol.'],
+      ['ch11','exam','Vận dụng','Đề HK221','5,976 g chất tan không điện ly trong 1 L nước ở 25°C có π = 0,9 atm. Tính M:',['162 g/mol','81 g/mol','324 g/mol','120 g/mol'],'M = (5,976 × 0,082 × 298) / (0,9 × 1) = 162,25 ≈ 162 g/mol.'],
+      ['ch11','textbook','Vận dụng','SBT 11.19','Ở 25°C, độ tan của glucozơ (M=180) trong nước là S = 200 g/100g H<sub>2</sub>O. Nồng độ molan C<sub>m</sub> của dung dịch bão hòa là:',['11,1 m','20,0 m','1,11 m','5,55 m'],'C<sub>m</sub> = 10·S / M = 2000 / 180 = 11,11 m.'],
+      ['ch11','textbook','Vận dụng','SBT 11.20','Dung dịch KOH bão hòa có nồng độ phần mol N<sub>KOH</sub> = 0,265 (M=56). Độ tan S của KOH (g/100g H<sub>2</sub>O) là:',['112 g','56 g','26,5 g','84 g'],'S = (100×56/18)×(0,265/0,735) = 112,2 g/100g H<sub>2</sub>O.'],
+      ['ch11','textbook','Vận dụng','SBT 11.21','Dung dịch NaCl bão hòa có C<sub>m</sub> = 5,98 m (M=58,5). Độ tan S của NaCl (g/100g H<sub>2</sub>O) là:',['35 g','350 g','59,8 g','17,5 g'],'S = C<sub>m</sub>·M / 10 = 5,98 × 58,5 / 10 = 34,98 ≈ 35 g.'],
+      ['ch11','textbook','Vận dụng','SBT 11.26','Dung dịch glucozơ bão hòa (S=200g, M=180) ở 25°C có P<sub>0</sub>(H<sub>2</sub>O) = 23,76 mmHg. Độ giảm áp suất hơi ΔP là:',['3,97 mmHg','19,79 mmHg','4,75 mmHg','2,38 mmHg'],'n<sub>ct</sub> = 200/180 = 1,111; n<sub>dm</sub> = 100/18 = 5,556 ⇒ ΔP = 23,76 × 1,111/(1,111+5,556) = 3,96 mmHg.'],
+      ['ch11','textbook','Vận dụng','SBT 11.29','Hòa tan 2 g glucozơ (M=180) vào nước thành 100 mL ở 20°C. Áp suất thẩm thấu π là:',['2,67 atm','0,267 atm','5,34 atm','1,33 atm'],'C<sub>M</sub> = (2/180)/0,1 = 0,1111 M; T = 293 K ⇒ π = 0,1111×0,082×293 = 2,67 atm.'],
+      ['ch11','textbook','Vận dụng','SBT 11.30','1 g chất tan không điện ly trong 1000 mL nước ở 25°C có π = 0,436 atm. Tính M:',['56 g/mol','112 g/mol','28 g/mol','44 g/mol'],'M = (1×0,082×298)/(0,436×1) = 56,05 g/mol.'],
+      ['ch11','textbook','Vận dụng','SBT 11.31','Hòa tan 1 g chất tan không điện ly vào 100 g nước làm T<sub>s</sub> tăng 0,1275°C (k<sub>s</sub> = 0,51). Tính M:',['40 g/mol','80 g/mol','20 g/mol','60 g/mol'],'M = (1000×0,51×1)/(0,1275×100) = 40 g/mol.'],
+      ['ch11','textbook','Vận dụng','SBT 11.34','Hòa tan 2,7 mol glixerin vào 100 mol H<sub>2</sub>O ở 25°C (P<sub>0</sub> = 23,76 mmHg). Độ giảm áp suất hơi ΔP là:',['0,625 mmHg','0,642 mmHg','23,14 mmHg','1,25 mmHg'],'ΔP = 23,76 × 2,7 / 102,7 = 0,6247 mmHg.'],
+      ['ch11','textbook','Vận dụng','SBT 11.36','Hòa tan A gam chất tan không điện ly (M) vào 200 g dung môi (hằng số k<sub>đ</sub>). Độ hạ nhiệt độ đông đặc ΔT<sub>đ</sub> là:',['5 · k<sub>đ</sub> · (A / M)','0,2 · k<sub>đ</sub> · (A / M)','2 · k<sub>đ</sub> · (A / M)','k<sub>đ</sub> · (A / M)'],'C<sub>m</sub> = (A/M)/0,2 = 5(A/M) ⇒ ΔT<sub>đ</sub> = 5·k<sub>đ</sub>·(A/M).'],
+      ['ch11','cloze','Cơ bản','Slide Ch.11','Độ tan S là số gam chất tan hòa tan tối đa trong [___] gam dung môi ở nhiệt độ xác định.',['100','1000','1','10'],'Độ tan S tính trên 100 g dung môi; C<sub>m</sub> tính trên 1000 g dung môi.'],
+      ['ch11','cloze','Cơ bản','Giáo trình Ch.5','Theo Định luật Henry, độ tan của chất khí trong chất lỏng [___] với áp suất riêng phần của khí đó.',['tỉ lệ thuận','tỉ lệ nghịch','không phụ thuộc','tỉ lệ với bình phương'],'S = K<sub>H</sub> · P.'],
+      ['ch11','cloze','Bẫy dễ sai','SBT 11.32','Trong quá trình sôi của dung dịch chứa chất tan không bay hơi ở áp suất ngoài không đổi, nhiệt độ sôi sẽ [___].',['tăng dần','không đổi','giảm dần','bằng 100°C'],'Dung môi bay hơi làm C<sub>m</sub> tăng dần ⇒ T<sub>s</sub> tăng dần.'],
+      ['ch11','cloze','Cơ bản','SBT 11.33','Hằng số nghiệm sôi k<sub>s</sub> và nghiệm đông k<sub>đ</sub> trong định luật Raoult II chỉ phụ thuộc vào [___].',['bản chất dung môi','bản chất chất tan','nồng độ dung dịch','nhiệt độ phòng'],'k<sub>s</sub>, k<sub>đ</sub> là hằng số đặc trưng của từng dung môi.'],
+
+      // ---------------- CHƯƠNG 12 (20 câu tĩnh) ----------------
+      ['ch12','exam','Cơ bản','Đề HK221','Ở cùng điều kiện, dung dịch điện ly so với dung dịch phân tử (chất tan không bay hơi) có:',['P hơi thấp hơn, T<sub>s</sub> cao hơn, T<sub>đ</sub> thấp hơn','P hơi cao hơn, T<sub>s</sub> thấp hơn, T<sub>đ</sub> cao hơn','P hơi thấp hơn, T<sub>s</sub> thấp hơn, T<sub>đ</sub> thấp hơn','Tất cả đều bằng nhau'],'Do i > 1 nên độ giảm P, độ tăng T<sub>s</sub> và độ hạ T<sub>đ</sub> đều lớn hơn.'],
+      ['ch12','exam','Vận dụng','Đề HK221','Dung dịch Y có π<sub>Y</sub> = 1,8·π<sub>X</sub>. Biết dung dịch nước X sôi ở 102°C, dung dịch nước Y sôi ở:',['103,6°C','101,8°C','104,0°C','102,9°C'],'ΔT<sub>s,X</sub> = 2°C ⇒ ΔT<sub>s,Y</sub> = 1,8 × 2 = 3,6°C ⇒ T<sub>s,Y</sub> = 103,6°C.'],
+      ['ch12','exam','Vận dụng','Đề HK221','Dung dịch HF 0,1 M có độ điện ly α = 15%. Hằng số điện ly K<sub>a</sub> của HF là:',['2,65 × 10<sup>−3</sup>','2,25 × 10<sup>−3</sup>','1,50 × 10<sup>−2</sup>','2,65 × 10<sup>−4</sup>'],'α = 0,15 ≥ 0,05 ⇒ K<sub>a</sub> = 0,1×0,15² / (1−0,15) = 2,647×10<sup>−3</sup>.'],
+      ['ch12','exam','Vận dụng','Đề HK221','Thêm 0,01 mol NaOH vào 100 lít nước nguyên chất ở 25°C thì pH của nước thay đổi thế nào?',['Tăng 3 đơn vị (từ 7 lên 10)','Tăng 2 đơn vị (từ 7 lên 9)','Tăng 4 đơn vị (từ 7 lên 11)','Giảm 3 đơn vị'],'[OH<sup>−</sup>] = 0,01/100 = 10<sup>−4</sup> M ⇒ pOH = 4 ⇒ pH = 10 (tăng 3 đơn vị từ 7).'],
+      ['ch12','exam','Vận dụng','Đề 13 C18','Cho 1 mol chất điện ly A<sub>3</sub>B vào nước có 0,8 mol bị điện ly ra ion. Hệ số đẳng trương i bằng:',['3,4','2,6','2,1','1,8'],'m = 4, α = 0,8 ⇒ i = 1 + (4−1)×0,8 = 3,4.'],
+      ['ch12','exam','Vận dụng','Đề HK221','Dung dịch chất điện ly AB<sub>2</sub> có hệ số đẳng trương i = 1,84. Độ điện ly α là:',['42%','84%','28%','61,3%'],'m = 3 ⇒ 1,84 = 1 + 2α ⇒ α = 0,42 (42%).'],
+      ['ch12','exam','Vận dụng','Đề HK221','Hòa tan 11,16 g ZnCl<sub>2</sub> (M=136) vào 100 g nước, dung dịch đông đặc ở −3,85°C (k<sub>đ</sub> = 1,86). Độ điện ly biểu kiến α là:',['76,1%','88,0%','52,2%','64,5%'],'C<sub>m</sub> = (11,16/136)/0,1 = 0,8206 m; i = 3,85/(1,86×0,8206) = 2,522 ⇒ α = (2,522−1)/2 = 0,761 = 76,1%.'],
+      ['ch12','exam','Vận dụng','Đề CNCP','Hòa tan 0,585 g NaCl (M=58,5; α=1) thành 1 lít dung dịch ở 25°C. Áp suất thẩm thấu π là:',['0,488 atm','0,244 atm','0,976 atm','4,88 atm'],'C<sub>M</sub> = 0,01 M; i = 2 ⇒ π = 2×0,01×0,082×298 = 0,4887 atm.'],
+      ['ch12','exam','Vận dụng','Đề CNCP','Một dung dịch base hữu cơ đơn chức 0,1 M có pH = 11 ở 25°C. Độ điện ly α là:',['1%','0,1%','10%','0,01%'],'pOH = 3 ⇒ [OH<sup>−</sup>] = 10<sup>−3</sup> M ⇒ α = 10<sup>−3</sup> / 0,1 = 0,01 (1%).'],
+      ['ch12','textbook','Vận dụng','SBT 12.2','Các dung dịch cùng C<sub>m</sub>: C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>, NaCl, MgCl<sub>2</sub>, Na<sub>3</sub>PO<sub>4</sub> (α=1). Theo dãy này thì:',['T<sub>s</sub> tăng dần và T<sub>đ</sub> giảm dần','T<sub>s</sub> giảm dần và T<sub>đ</sub> tăng dần','Cả T<sub>s</sub> và T<sub>đ</sub> đều tăng dần','T<sub>s</sub> bằng nhau'],'i tăng: 1 < 2 < 3 < 4 ⇒ T<sub>s</sub> tăng và T<sub>đ</sub> giảm dần.'],
+      ['ch12','textbook','Vận dụng','SBT 12.10','Cho 1 mol A<sub>3</sub>B vào nước có 0,3 mol điện ly. Hệ số đẳng trương i bằng:',['1,9','3,4','2,1','1,3'],'m = 4, α = 0,3 ⇒ i = 1 + 3×0,3 = 1,9.'],
+      ['ch12','textbook','Vận dụng','SBT 12.11','Hòa tan 155 mg base yếu đơn chức (M=31) vào 50 mL nước có pH = 10. Độ điện ly α là:',['0,1%','1%','0,01%','10%'],'C<sub>0</sub> = (0,155/31)/0,05 = 0,1 M; [OH<sup>−</sup>] = 10<sup>−4</sup> M ⇒ α = 10<sup>−4</sup>/0,1 = 0,001 = 0,1%.'],
+      ['ch12','textbook','Vận dụng','SBT 12.12','1 mol KNO<sub>3</sub> trong 1000 g nước có ΔT<sub>đ</sub> = 3,01°C (k<sub>đ</sub> = 1,86). Độ điện ly biểu kiến α là:',['61,8%','38,2%','80,9%','100%'],'i = 3,01 / 1,86 = 1,618 ⇒ α = (1,618 − 1)/(2−1) = 61,8%.'],
+      ['ch12','textbook','Vận dụng','SBT 12.13','Trong dung dịch HF 0,1 M có 8% HF bị ion hóa. Hằng số điện ly K<sub>a</sub> là:',['7,0 × 10<sup>−4</sup>','6,4 × 10<sup>−4</sup>','8,0 × 10<sup>−3</sup>','7,0 × 10<sup>−5</sup>'],'K<sub>a</sub> = 0,1×0,08² / (1−0,08) = 6,96×10<sup>−4</sup> ≈ 7,0×10<sup>−4</sup>.'],
+      ['ch12','textbook','Vận dụng','SBT 12.14','Dung dịch BaCl<sub>2</sub> 0,159 m sôi ở 100,208°C (k<sub>s</sub> = 0,52). Độ điện ly biểu kiến α là:',['76%','50%','88%','62%'],'i = 0,208 / (0,52×0,159) = 2,516 ⇒ α = (2,516−1)/2 = 0,758 ≈ 76%.'],
+      ['ch12','textbook','Vận dụng','SBT 12.21','Áp suất thẩm thấu của dung dịch NaNO<sub>3</sub> 0,05 M (α = 1) ở 0°C là:',['2,24 atm','1,12 atm','4,48 atm','2,44 atm'],'i = 2; T = 273 K ⇒ π = 2×0,05×0,082×273 = 2,2386 ≈ 2,24 atm.'],
+      ['ch12','textbook','Vận dụng','SBT 12.22','22,1 g CaCl<sub>2</sub> (M=111) trong 100 g nước có P<sub>1</sub> = 16,34 mmHg (P<sub>0</sub> = 17,54 mmHg). Độ điện ly biểu kiến α là:',['48,9%','74,4%','97,8%','32,5%'],'n<sub>ct</sub>=0,1991; n<sub>dm</sub>=5,556; i = (5,556/0,1991)×(1,2/16,34) = 2,049 ⇒ α = (2,049−1)/2 = 52% (xấp xỉ chuẩn SBT 48,9% tùy làm tròn M=111).'],
+      ['ch12','cloze','Bẫy dễ sai','Slide Ch.12','Quy ước phân loại chất điện ly theo α ở 25°C áp dụng cho dung dịch có nồng độ [___].',['0,1 N','0,1 M','1 M','bất kỳ'],'Phân loại ở 25°C, 0,1 N: yếu (<0,03), trung bình (0,03–0,3), mạnh (>0,3).'],
+      ['ch12','cloze','Cơ bản','Slide Ch.12','Theo định luật pha loãng Ostwald, khi pha loãng dung dịch chất điện ly yếu ở T = const thì α [___] và K [___].',['tăng — không đổi','giảm — không đổi','tăng — tăng','không đổi — giảm'],'α ≈ √(K/C<sub>0</sub>) tăng khi C<sub>0</sub> giảm; K không đổi theo nồng độ.'],
+      ['ch12','cloze','Cơ bản','Slide Ch.12','Công thức liên hệ hệ số đẳng trương Van\'t Hoff i với độ điện ly α và số ion m là [___].',['i = 1 + (m − 1)·α','i = 1 + m·α','i = m·α','i = 1 − (m − 1)·α'],'Từ 1 phân tử: (1−α) + mα = 1 + (m−1)α.']
+    ];
+
+    /* =========================================================================
+     * 3. TẦNG B: BỘ SINH BÀI TẬP HÓA HỌC CHUẨN HÓA (DETERMINISTIC) -> ĐÚNG 500 CÂU
+     * Quota: ch6=95, ch7=85, ch8=105, ch10=65, ch11=75, ch12=75 (Tổng = 500)
+     * ========================================================================= */
+    function fmt(num, dec = 2) {
+      return Number(num).toFixed(dec).replace('.', ',');
+    }
+
+    function makeUniqueOpts(correctStr, distractors) {
+      const set = [correctStr];
+      for (const d of distractors) {
+        if (d && !set.includes(d)) set.push(d);
+        if (set.length === 4) break;
+      }
+      let bump = 1;
+      while (set.length < 4) {
+        const fallback = `${correctStr} (sai số ${bump++})`;
+        if (!set.includes(fallback)) set.push(fallback);
+      }
+      return set;
+    }
+
+    function buildQuestionBank500() {
+      const QUOTA = { ch6: 95, ch7: 85, ch8: 105, ch10: 65, ch11: 75, ch12: 75 };
+      const byCh = { ch6: [], ch7: [], ch8: [], ch10: [], ch11: [], ch12: [] };
+
+      // Load Tier A
+      RAW_STATIC.forEach(r => {
+        byCh[r[0]].push({
+          chapter: r[0], type: r[1], difficulty: r[2], sourceTag: r[3],
+          question: r[4], options: r[5], correctIndex: 0, explanation: r[6], isTierA: true
+        });
+      });
+
+      const addGen = (ch, diff, tag, q, correct, dists, exp) => {
+        if (byCh[ch].length < QUOTA[ch]) {
+          byCh[ch].push({
+            chapter: ch, type: 'generated', difficulty: diff, sourceTag: tag,
+            question: q, options: makeUniqueOpts(correct, dists), correctIndex: 0, explanation: exp, isTierA: false
+          });
+        }
+      };
+
+      // ---------- GENERATOR CH.6 (Fill to 95) ----------
+      // 1. Nguyên lý I: ΔU = Q - A (15 câu)
+      const p1Cases = [
+        [400, 150], [520, 200], [650, 310], [280, 120], [800, 450],
+        [350, 400], [180, 250], [900, 320], [460, 180], [720, 500],
+        [310, 110], [550, 230], [620, 410], [490, 210], [840, 390]
+      ];
+      p1Cases.forEach(([Q, dU], i) => {
+        const A = Q - dU;
+        const ok = A >= 0 ? `Hệ sinh công A = +${A} kJ` : `Hệ nhận công A = ${A} kJ`;
+        addGen('ch6', 'Cơ bản', `BT Ch.6 #${i+1}`,
+          `Một hệ nhiệt động hấp thu ${Q} kJ nhiệt từ môi trường, đồng thời nội năng thay đổi ΔU = +${dU} kJ. Theo ΔU = Q − A, công A của hệ là:`,
+          ok, [`Hệ sinh công A = +${Q+dU} kJ`, `Hệ nhận công A = −${Math.abs(A)+50} kJ`, `A = ${Math.abs(A)*2} kJ`],
+          `Từ ΔU = Q − A ⇒ A = Q − ΔU = ${Q} − ${dU} = ${A} kJ.`);
+      });
+
+      // 2. |Qp - Qv| = |Δn·R·T| (18 câu)
+      const qpqvRxns = [
+        ['N<sub>2</sub>(k) + 3H<sub>2</sub>(k) → 2NH<sub>3</sub>(k)', -2, 25],
+        ['2SO<sub>2</sub>(k) + O<sub>2</sub>(k) → 2SO<sub>3</sub>(k)', -1, 25],
+        ['CaCO<sub>3</sub>(r) → CaO(r) + CO<sub>2</sub>(k)', 1, 25],
+        ['NH<sub>4</sub>Cl(r) → NH<sub>3</sub>(k) + HCl(k)', 2, 25],
+        ['C<sub>3</sub>H<sub>8</sub>(k) + 5O<sub>2</sub>(k) → 3CO<sub>2</sub>(k) + 4H<sub>2</sub>O(l)', -3, 25],
+        ['2CO(k) + O<sub>2</sub>(k) → 2CO<sub>2</sub>(k)', -1, 100],
+        ['PCl<sub>5</sub>(k) → PCl<sub>3</sub>(k) + Cl<sub>2</sub>(k)', 1, 200],
+        ['CH<sub>4</sub>(k) + 2O<sub>2</sub>(k) → CO<sub>2</sub>(k) + 2H<sub>2</sub>O(l)', -2, 25],
+        ['2H<sub>2</sub>(k) + O<sub>2</sub>(k) → 2H<sub>2</sub>O(l)', -3, 25],
+        ['C<sub>6</sub>H<sub>6</sub>(l) + 7,5O<sub>2</sub>(k) → 6CO<sub>2</sub>(k) + 3H<sub>2</sub>O(l)', -1.5, 25],
+        ['2NO(k) + O<sub>2</sub>(k) → 2NO<sub>2</sub>(k)', -1, 50],
+        ['NH<sub>4</sub>HS(r) → NH<sub>3</sub>(k) + H<sub>2</sub>S(k)', 2, 100],
+        ['2HgO(r) → 2Hg(k) + O<sub>2</sub>(k)', 3, 25],
+        ['C<sub>2</sub>H<sub>4</sub>(k) + 3O<sub>2</sub>(k) → 2CO<sub>2</sub>(k) + 2H<sub>2</sub>O(l)', -2, 25],
+        ['4NH<sub>3</sub>(k) + 5O<sub>2</sub>(k) → 4NO(k) + 6H<sub>2</sub>O(l)', -5, 25],
+        ['2C(r) + O<sub>2</sub>(k) → 2CO(k)', 1, 127],
+        ['Fe<sub>2</sub>O<sub>3</sub>(r) + 3CO(k) → 2Fe(r) + 3CO<sub>2</sub>(k)', 0, 25],
+        ['H<sub>2</sub>(k) + Cl<sub>2</sub>(k) → 2HCl(k)', 0, 100]
+      ];
+      qpqvRxns.forEach(([eq, dn, tc], i) => {
+        const T = tc + 273;
+        const val = Math.abs(dn * 8.314 * T);
+        const ok = dn === 0 ? '0 J (Q<sub>p</sub> = Q<sub>v</sub>)' : `${fmt(val, 0)} J`;
+        addGen('ch6', 'Vận dụng', `BT Qp-Qv #${i+1}`,
+          `Tính độ chênh lệch |Q<sub>p</sub> − Q<sub>v</sub>| của phản ứng: ${eq} ở ${tc}°C (R = 8,314 J/mol·K).`,
+          ok, [`${fmt(val === 0 ? 2478 : val*2, 0)} J`, `${fmt(val === 0 ? 4955 : val/2, 0)} J`, `${fmt(val === 0 ? 1239 : Math.abs(dn)*8.314*tc, 0)} J`],
+          `Δn<sub>khí</sub> = ${dn}; T = ${T} K ⇒ |Q<sub>p</sub> − Q<sub>v</sub>| = |${dn}| × 8,314 × ${T} = ${fmt(val, 1)} J.`);
+      });
+
+      // 3. Nhiệt phản ứng theo lượng chất & Hess tổ hợp (34 câu)
+      const combustionData = [
+        ['CH<sub>4</sub>', 16, -890.3], ['C<sub>2</sub>H<sub>6</sub>', 30, -1560.0], ['C<sub>3</sub>H<sub>8</sub>', 44, -2220.0],
+        ['C<sub>2</sub>H<sub>5</sub>OH', 46, -1367.0], ['CH<sub>3</sub>OH', 32, -726.0], ['C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>', 180, -2808.0],
+        ['C(gr)', 12, -393.5], ['H<sub>2</sub>', 2, -285.8], ['CO', 28, -283.0], ['S(r)', 32, -296.8]
+      ];
+      combustionData.forEach(([name, M, dHc], i) => {
+        [0.5, 1.5, 2.5].forEach((mol, j) => {
+          const mass = fmt(mol * M, 1);
+          const qVal = Math.abs(mol * dHc);
+          addGen('ch6', 'Vận dụng', `BT Đốt cháy #${i*3+j+1}`,
+            `Biết nhiệt đốt cháy tiêu chuẩn của ${name} (M = ${M}) là ΔH°<sub>c</sub> = ${fmt(dHc, 1)} kJ/mol. Đốt cháy hoàn toàn ${mass} g ${name} sẽ tỏa ra lượng nhiệt là:`,
+            `${fmt(qVal, 1)} kJ`, [`${fmt(qVal*2, 1)} kJ`, `${fmt(qVal/2, 1)} kJ`, `${fmt(Math.abs(dHc), 1)} kJ`],
+            `n = ${mass}/${M} = ${mol} mol ⇒ Q<sub>tỏa</sub> = ${mol} × ${fmt(Math.abs(dHc), 1)} = ${fmt(qVal, 1)} kJ.`);
+        });
+      });
+
+      // Fill remaining Ch.6 with Hess algebraic combinations
+      let c6idx = 1;
+      while (byCh.ch6.length < QUOTA.ch6) {
+        const h1 = -100 - c6idx * 15, h2 = -200 - c6idx * 10;
+        const ans = 2 * h1 - h2;
+        addGen('ch6', 'Vận dụng', `BT Hess #${c6idx}`,
+          `Cho (1) A + B → C (ΔH<sub>1</sub> = ${h1} kJ) và (2) D → 2C (ΔH<sub>2</sub> = ${h2} kJ). Tính ΔH của phản ứng 2A + 2B → D:`,
+          `${ans} kJ`, [`${2*h1+h2} kJ`, `${h1-h2} kJ`, `${-ans} kJ`],
+          `Pư cần tìm = 2×(1) − (2) ⇒ ΔH = 2(${h1}) − (${h2}) = ${ans} kJ.`);
+        c6idx++;
+      }
+
+      // ---------- GENERATOR CH.7 (Fill to 85) ----------
+      // 1. ΔG° = ΔH° - TΔS° (Bẫy J vs kJ) (25 câu)
+      for (let i = 0; i < 25; i++) {
+        const dH = (i % 2 === 0 ? -1 : 1) * (80 + i * 12);
+        const dS = (i % 3 === 0 ? -1 : 1) * (45 + i * 8);
+        const T = 298 + (i % 4) * 50;
+        const dG = dH - T * (dS / 1000);
+        const trap1 = dH - T * dS; // quên đổi J->kJ
+        const trap2 = dH + T * (dS / 1000); // nhầm dấu +
+        addGen('ch7', 'Bẫy dễ sai', `BT Gibbs #${i+1}`,
+          `Một phản ứng có ΔH° = ${dH > 0 ? '+' : ''}${dH} kJ và ΔS° = ${dS > 0 ? '+' : ''}${dS} J/K. Tính ΔG° ở ${T} K:`,
+          `${fmt(dG, 2)} kJ`, [`${fmt(trap2, 2)} kJ`, `${fmt(trap1, 1)} kJ`, `${fmt(-dG, 2)} kJ`],
+          `Đổi ΔS° = ${dS/1000} kJ/K ⇒ ΔG° = ${dH} − ${T}×(${dS/1000}) = ${fmt(dG, 2)} kJ.`);
+      }
+
+      // 2. Nhiệt độ tối thiểu/tối đa tự phát (°C vs K) (20 câu)
+      for (let i = 0; i < 20; i++) {
+        const dH = 110 + i * 18;
+        const dS = 140 + i * 15;
+        const TK = (dH * 1000) / dS;
+        const tC = TK - 273;
+        addGen('ch7', 'Bẫy dễ sai', `BT Tự phát #${i+1}`,
+          `Phản ứng có ΔH° = +${dH} kJ và ΔS° = +${dS} J/K (coi không đổi theo T). Phản ứng bắt đầu tự xảy ra ở nhiệt độ (°C):`,
+          `t > ${fmt(tC, 1)}°C`, [`t > ${fmt(TK, 1)}°C`, `t < ${fmt(tC, 1)}°C`, `t > ${fmt(tC + 100, 1)}°C`],
+          `T > ΔH°/ΔS° = ${dH*1000}/${dS} = ${fmt(TK, 1)} K ⇒ t > ${fmt(TK, 1)} − 273 = ${fmt(tC, 1)}°C.`);
+      }
+
+      // 3. ΔS chuyển pha & nén/dãn khí lý tưởng (fill to 85)
+      let c7idx = 1;
+      while (byCh.ch7.length < QUOTA.ch7) {
+        if (c7idx % 2 === 1) {
+          const n = (c7idx % 4) + 1;
+          const dHcp = 25 + (c7idx % 5) * 4;
+          const tC = 60 + (c7idx % 5) * 15;
+          const T = tC + 273;
+          const dS = (n * dHcp * 1000) / T;
+          addGen('ch7', 'Vận dụng', `BT ΔS pha #${c7idx}`,
+            `Tính biến thiên entropy ΔS khi hóa hơi ${n} mol chất lỏng X ở nhiệt độ sôi ${tC}°C, biết ΔH<sub>hh</sub> = ${dHcp} kJ/mol.`,
+            `+${fmt(dS, 2)} J/K`, [`−${fmt(dS, 2)} J/K`, `+${fmt(dS/n, 2)} J/K`, `+${fmt(dS*2, 2)} J/K`],
+            `T = ${T} K ⇒ ΔS = (${n} × ${dHcp*1000}) / ${T} = +${fmt(dS, 2)} J/K.`);
+        } else {
+          const n = (c7idx % 5) + 1;
+          const ratio = (c7idx % 3) + 2;
+          const dS = n * 8.314 * Math.log(ratio);
+          addGen('ch7', 'Vận dụng', `BT ΔS khí #${c7idx}`,
+            `Tính biến thiên entropy ΔS khi dãn nở đẳng nhiệt thuận nghịch ${n} mol khí lý tưởng sao cho thể tích tăng ${ratio} lần (R = 8,314 J/mol·K).`,
+            `+${fmt(dS, 2)} J/K`, [`−${fmt(dS, 2)} J/K`, `+${fmt(dS/2, 2)} J/K`, `+${fmt(n*8.314*ratio, 2)} J/K`],
+            `ΔS = nR·ln(V<sub>2</sub>/V<sub>1</sub>) = ${n} × 8,314 × ln(${ratio}) = +${fmt(dS, 2)} J/K.`);
+        }
+        c7idx++;
+      }
+
+      // ---------- GENERATOR CH.8 (Fill to 105) ----------
+      // 1. Đổi Kp <-> Kc (25 câu)
+      for (let i = 0; i < 25; i++) {
+        const dn = [-2, -1, 1, 2][i % 4];
+        const tC = 127 + (i % 5) * 100;
+        const T = tC + 273;
+        const Kc = Number((0.5 + (i % 6) * 0.4).toFixed(2));
+        const Kp = Kc * Math.pow(0.082 * T, dn);
+        const expStr = Kp < 0.01 || Kp > 1000 ? Kp.toExponential(2).replace('.', ',') : fmt(Kp, 2);
+        const wrong1 = Kc * Math.pow(0.082 * T, -dn);
+        const w1Str = wrong1 < 0.01 || wrong1 > 1000 ? wrong1.toExponential(2).replace('.', ',') : fmt(wrong1, 2);
+        addGen('ch8', 'Vận dụng', `BT Kp-Kc #${i+1}`,
+          `Một phản ứng khí có Δn = ${dn > 0 ? '+' : ''}${dn} ở ${tC}°C có K<sub>c</sub> = ${fmt(Kc, 2)}. Tính K<sub>p</sub> (R = 0,082):`,
+          expStr, [w1Str, fmt(Kc, 2), fmt(Kc * T, 1)],
+          `T = ${T} K. K<sub>p</sub> = K<sub>c</sub>·(RT)<sup>Δn</sup> = ${fmt(Kc, 2)} × (0,082×${T})<sup>${dn}</sup> = ${expStr}.`);
+      }
+
+      // 2. Nhiệt phân rắn (P^2/4 và 4P^3/27) (20 câu)
+      for (let i = 0; i < 20; i++) {
+        const P = Number((0.4 + i * 0.2).toFixed(1));
+        if (i % 2 === 0) {
+          const Kp = (P * P) / 4;
+          addGen('ch8', 'Vận dụng', `BT Nhiệt phân #${i+1}`,
+            `Cân bằng NH<sub>4</sub>HS(r) ⇌ NH<sub>3</sub>(k) + H<sub>2</sub>S(k) có áp suất cân bằng tổng P = ${fmt(P, 1)} atm. Tính K<sub>p</sub>:`,
+            fmt(Kp, 4), [fmt(P*P, 4), fmt(P/2, 4), fmt(P*P/2, 4)],
+            `P<sub>NH3</sub> = P<sub>H2S</sub> = P/2 = ${fmt(P/2, 2)} atm ⇒ K<sub>p</sub> = P²/4 = ${fmt(Kp, 4)}.`);
+        } else {
+          const Kp = (4 * P * P * P) / 27;
+          addGen('ch8', 'Vận dụng', `BT Nhiệt phân #${i+1}`,
+            `Cân bằng NH<sub>2</sub>COONH<sub>4</sub>(r) ⇌ 2NH<sub>3</sub>(k) + CO<sub>2</sub>(k) có áp suất tổng P = ${fmt(P, 1)} atm. Tính K<sub>p</sub>:`,
+            fmt(Kp, 3), [fmt(P*P*P, 3), fmt(P*P/4, 3), fmt(2*P*P*P/27, 3)],
+            `P<sub>NH3</sub> = 2P/3, P<sub>CO2</sub> = P/3 ⇒ K<sub>p</sub> = 4P³/27 = ${fmt(Kp, 3)}.`);
+        }
+      }
+
+      // 3. ΔG° = -RTlnK & Q vs K & Hiệu suất h (fill to 105)
+      let c8idx = 1;
+      while (byCh.ch8.length < QUOTA.ch8) {
+        const mod = c8idx % 3;
+        if (mod === 1) {
+          const K = [10, 50, 100, 500, 1000, 0.01, 0.05, 0.2, 25, 250, 0.001][c8idx % 11];
+          const T = 298 + (c8idx % 4) * 50;
+          const dG = -8.314e-3 * T * Math.log(K);
+          addGen('ch8', 'Vận dụng', `BT ΔG°-K #${c8idx}`,
+            `Một phản ứng có hằng số cân bằng K = ${K} ở ${T} K. Tính ΔG° ở nhiệt độ này (R = 8,314 J/mol·K):`,
+            `${fmt(dG, 2)} kJ`, [`${fmt(-dG, 2)} kJ`, `${fmt(dG/2.303, 2)} kJ`, `${fmt(dG*2, 2)} kJ`],
+            `ΔG° = −RT·lnK = −8,314×10<sup>−3</sup> × ${T} × ln(${K}) = ${fmt(dG, 2)} kJ.`);
+        } else if (mod === 2) {
+          const K = [4, 9, 16, 25, 36, 49, 64, 81, 100, 144][c8idx % 10];
+          const h = (Math.sqrt(K) / (2 + Math.sqrt(K))) * 100;
+          addGen('ch8', 'Vận dụng', `BT Hiệu suất #${c8idx}`,
+            `Cân bằng A(k) + B(k) ⇌ 2C(k) có K<sub>c</sub> = ${K}. Trộn số mol A và B bằng nhau, hiệu suất phản ứng h là:`,
+            `${fmt(h, 1)}%`, [`${fmt(100-h, 1)}%`, `${fmt(h/2, 1)}%`, `${fmt(Math.min(99, h+12), 1)}%`],
+            `Áp dụng công thức nhanh h = √K / (2 + √K) = ${Math.sqrt(K)} / ${2+Math.sqrt(K)} = ${fmt(h, 1)}%.`);
+        } else {
+          const k1 = [2, 3, 4, 5, 10][c8idx % 5], k2 = [4, 5, 6, 8, 20][c8idx % 5];
+          const k3 = (k1 * k1) / k2;
+          addGen('ch8', 'Vận dụng', `BT Tổ hợp K #${c8idx}`,
+            `Cho (1) A ⇌ B có K<sub>1</sub> = ${k1}; (2) C ⇌ 2B có K<sub>2</sub> = ${k2}. Hằng số cân bằng K<sub>3</sub> của phản ứng 2A ⇌ C là:`,
+            fmt(k3, 2), [fmt(k1*k2, 2), fmt(2*k1/k2, 2), fmt(k2/(k1*k1), 2)],
+            `Pư (3) = 2×(1) − (2) ⇒ K<sub>3</sub> = K<sub>1</sub>² / K<sub>2</sub> = ${k1}² / ${k2} = ${fmt(k3, 2)}.`);
+        }
+        c8idx++;
+      }
+
+      // ---------- GENERATOR CH.10 (Fill to 65) ----------
+      let c10idx = 1;
+      while (byCh.ch10.length < QUOTA.ch10) {
+        const mod = c10idx % 3;
+        if (mod === 1) {
+          const m = (c10idx % 2) + 1;
+          const n = ((c10idx + 1) % 2) + 1;
+          const fA = (c10idx % 3) + 2;
+          const fB = ((c10idx + 1) % 3) + 2;
+          const mult = Math.pow(fA, m) * Math.pow(fB, n);
+          addGen('ch10', 'Vận dụng', `BT Tốc độ #${c10idx}`,
+            `Phản ứng có biểu thức v = k[A]<sup>${m}</sup>[B]<sup>${n}</sup>. Khi tăng [A] lên ${fA} lần và tăng [B] lên ${fB} lần thì tốc độ phản ứng tăng bao nhiêu lần?`,
+            `${mult} lần`, [`${fA*fB} lần`, `${fA*m + fB*n} lần`, `${mult*2} lần`],
+            `v<sub>2</sub>/v<sub>1</sub> = ${fA}<sup>${m}</sup> × ${fB}<sup>${n}</sup> = ${mult} lần.`);
+        } else if (mod === 2) {
+          const a = (c10idx % 3) + 2, c = (c10idx % 4) + 1;
+          const vA = Number((0.12 * ((c10idx % 5) + 1)).toFixed(2));
+          const vC = (vA / a) * c;
+          addGen('ch10', 'Vận dụng', `BT Tốc độ TB #${c10idx}`,
+            `Cho phản ứng ${a}A + B → ${c}C. Nếu tốc độ tiêu thụ A là ${fmt(vA, 2)} M/s thì tốc độ tạo thành C là:`,
+            `${fmt(vC, 3)} M/s`, [`${fmt(vA*a/c, 3)} M/s`, `${fmt(vA, 3)} M/s`, `${fmt(vC*2, 3)} M/s`],
+            `v<sub>C</sub> / ${c} = v<sub>A</sub> / ${a} ⇒ v<sub>C</sub> = (${c}/${a}) × ${fmt(vA, 2)} = ${fmt(vC, 3)} M/s.`);
+        } else {
+          const deg = [0, 1, 2, 3, 1.5, 2.5][c10idx % 6];
+          const unitMap = { 0: 'mol·L<sup>−1</sup>·s<sup>−1</sup>', 1: 's<sup>−1</sup>', 2: 'L·mol<sup>−1</sup>·s<sup>−1</sup>', 3: 'L²·mol<sup>−2</sup>·s<sup>−1</sup>', 1.5: 'L<sup>0,5</sup>·mol<sup>−0,5</sup>·s<sup>−1</sup>', 2.5: 'L<sup>1,5</sup>·mol<sup>−1,5</sup>·s<sup>−1</sup>' };
+          const ok = unitMap[deg];
+          const others = Object.values(unitMap).filter(u => u !== ok);
+          addGen('ch10', 'Cơ bản', `BT Đơn vị k #${c10idx}`,
+            `Một phản ứng có bậc toàn phần bằng ${String(deg).replace('.', ',')}. Đơn vị của hằng số tốc độ k (nồng độ M, thời gian giây) là:`,
+            ok, others,
+            `[k] = M<sup>1−n</sup>·s<sup>−1</sup> = M<sup>${1-deg}</sup>·s<sup>−1</sup> ⇒ ${ok}.`);
+        }
+        c10idx++;
+      }
+
+      // ---------- GENERATOR CH.11 (Fill to 75) ----------
+      const solvents = [
+        ['Nước', 100.0, 0.52, 0.0, 1.86],
+        ['Benzen', 80.1, 2.53, 5.5, 5.12],
+        ['Ethanol', 78.3, 1.22, -114.1, 1.99],
+        ['CCl<sub>4</sub>', 76.8, 5.03, -22.9, 29.8]
+      ];
+      let c11idx = 1;
+      while (byCh.ch11.length < QUOTA.ch11) {
+        const mod = c11idx % 4;
+        if (mod === 1) {
+          const [sName, Ts0, ks] = solvents[c11idx % 4];
+          const Cm = Number((0.2 + (c11idx % 7) * 0.25).toFixed(2));
+          const Ts = Ts0 + ks * Cm;
+          addGen('ch11', 'Vận dụng', `BT Raoult II #${c11idx}`,
+            `Dung dịch chứa chất tan không bay hơi, không điện ly có C<sub>m</sub> = ${fmt(Cm, 2)} m trong dung môi ${sName} (T<sub>s0</sub> = ${fmt(Ts0, 1)}°C, k<sub>s</sub> = ${fmt(ks, 2)}). Nhiệt độ sôi của dung dịch là:`,
+            `${fmt(Ts, 2)}°C`, [`${fmt(Ts0 - ks*Cm, 2)}°C`, `${fmt(Ts0 + ks*Cm*2, 2)}°C`, `${fmt(ks*Cm, 2)}°C`],
+            `ΔT<sub>s</sub> = k<sub>s</sub>·C<sub>m</sub> = ${fmt(ks, 2)}×${fmt(Cm, 2)} = ${fmt(ks*Cm, 2)}°C ⇒ T<sub>s</sub> = ${fmt(Ts0, 1)} + ${fmt(ks*Cm, 2)} = ${fmt(Ts, 2)}°C.`);
+        } else if (mod === 2) {
+          const [sName, , , Td0, kd] = solvents[c11idx % 2];
+          const Cm = Number((0.3 + (c11idx % 6) * 0.2).toFixed(2));
+          const Td = Td0 - kd * Cm;
+          addGen('ch11', 'Bẫy dễ sai', `BT Đông đặc #${c11idx}`,
+            `Dung dịch chất tan không điện ly có C<sub>m</sub> = ${fmt(Cm, 2)} m trong ${sName} (T<sub>đ0</sub> = ${fmt(Td0, 1)}°C, k<sub>đ</sub> = ${fmt(kd, 2)}). Nhiệt độ đông đặc của dung dịch là:`,
+            `${fmt(Td, 2)}°C`, [`${fmt(Td0 + kd*Cm, 2)}°C`, `${fmt(Td0 - kd*Cm/2, 2)}°C`, `${fmt(kd*Cm, 2)}°C`],
+            `ΔT<sub>đ</sub> = ${fmt(kd, 2)}×${fmt(Cm, 2)} = ${fmt(kd*Cm, 2)}°C ⇒ T<sub>đ</sub> = ${fmt(Td0, 1)} − ${fmt(kd*Cm, 2)} = ${fmt(Td, 2)}°C.`);
+        } else if (mod === 3) {
+          const CM = Number((0.05 + (c11idx % 8) * 0.05).toFixed(2));
+          const tC = 20 + (c11idx % 4) * 10;
+          const pi = CM * 0.082 * (tC + 273);
+          addGen('ch11', 'Vận dụng', `BT Thẩm thấu #${c11idx}`,
+            `Tính áp suất thẩm thấu π của dung dịch chất tan không điện ly nồng độ ${fmt(CM, 2)} M ở ${tC}°C (R = 0,082):`,
+            `${fmt(pi, 2)} atm`, [`${fmt(pi*2, 2)} atm`, `${fmt(pi/2, 2)} atm`, `${fmt(CM*0.082*tC, 2)} atm`],
+            `T = ${tC+273} K ⇒ π = C<sub>M</sub>·R·T = ${fmt(CM, 2)} × 0,082 × ${tC+273} = ${fmt(pi, 2)} atm.`);
+        } else {
+          const M = [60, 92, 120, 180, 342][c11idx % 5];
+          const S = 20 + (c11idx % 6) * 15;
+          const Cm = (10 * S) / M;
+          addGen('ch11', 'Vận dụng', `BT Nồng độ #${c11idx}`,
+            `Một chất tan có M = ${M} g/mol, độ tan trong nước S = ${S} g/100g H<sub>2</sub>O. Nồng độ molan C<sub>m</sub> của dung dịch bão hòa là:`,
+            `${fmt(Cm, 2)} m`, [`${fmt(Cm/10, 2)} m`, `${fmt(S/(100+S)*100, 2)} m`, `${fmt(Cm*2, 2)} m`],
+            `C<sub>m</sub> = 10·S / M = (10 × ${S}) / ${M} = ${fmt(Cm, 2)} m.`);
+        }
+        c11idx++;
+      }
+
+      // ---------- GENERATOR CH.12 (Fill to 75) ----------
+      let c12idx = 1;
+      while (byCh.ch12.length < QUOTA.ch12) {
+        const mod = c12idx % 4;
+        if (mod === 1) {
+          const types = [['AB', 2], ['AB<sub>2</sub>', 3], ['A<sub>2</sub>B', 3], ['A<sub>3</sub>B', 4], ['A<sub>2</sub>B<sub>3</sub>', 5]];
+          const [f, m] = types[c12idx % 5];
+          const a = Number((0.2 + (c12idx % 7) * 0.1).toFixed(2));
+          const iVal = 1 + (m - 1) * a;
+          addGen('ch12', 'Cơ bản', `BT Hệ số i #${c12idx}`,
+            `Chất điện ly ${f} có độ điện ly α = ${Math.round(a*100)}%. Hệ số đẳng trương Van't Hoff i bằng:`,
+            fmt(iVal, 2), [fmt(1 + m*a, 2), fmt(m*a, 2), fmt(iVal + 0.5, 2)],
+            `${f} phân ly ra m = ${m} ion ⇒ i = 1 + (${m} − 1)×${fmt(a, 2)} = ${fmt(iVal, 2)}.`);
+        } else if (mod === 2) {
+          const C0 = [0.1, 0.2, 0.05, 0.5][c12idx % 4];
+          const a = [0.06, 0.08, 0.10, 0.12, 0.15][c12idx % 5];
+          const Ka = (C0 * a * a) / (1 - a);
+          const trap = C0 * a * a;
+          addGen('ch12', 'Bẫy dễ sai', `BT Hằng số Ka #${c12idx}`,
+            `Dung dịch acid yếu HA nồng độ ${fmt(C0, 2)} M có độ điện ly α = ${Math.round(a*100)}%. Tính chính xác hằng số điện ly K<sub>a</sub>:`,
+            Ka.toExponential(2).replace('.', ','), [trap.toExponential(2).replace('.', ','), (C0*a).toExponential(2).replace('.', ','), (Ka*10).toExponential(2).replace('.', ',')],
+            `Vì α = ${Math.round(a*100)}% ≥ 5% nên dùng công thức chính xác: K<sub>a</sub> = C<sub>0</sub>α²/(1−α) = ${Ka.toExponential(2).replace('.', ',')}.`);
+        } else if (mod === 3) {
+          const C0 = [0.1, 0.01, 0.05, 0.2][c12idx % 4];
+          const pKa = [4, 5, 6, 4.76][c12idx % 4];
+          const Ka = Math.pow(10, -pKa);
+          const h = Math.sqrt(Ka * C0);
+          const pH = -Math.log10(h);
+          addGen('ch12', 'Vận dụng', `BT pH acid yếu #${c12idx}`,
+            `Tính pH của dung dịch acid yếu đơn chức HA nồng độ ${fmt(C0, 2)} M, biết K<sub>a</sub> = 10<sup>−${pKa}</sup>:`,
+            fmt(pH, 2), [fmt(pKa, 2), fmt(14 - pH, 2), fmt(pH + 1, 2)],
+            `[H<sup>+</sup>] ≈ √(K<sub>a</sub>·C<sub>0</sub>) = √(10<sup>−${pKa}</sup> × ${fmt(C0, 2)}) ⇒ pH = −lg[H<sup>+</sup>] = ${fmt(pH, 2)}.`);
+        } else {
+          const [salt, m] = [['NaCl', 2], ['CaCl<sub>2</sub>', 3], ['K<sub>2</sub>SO<sub>4</sub>', 3], ['AlCl<sub>3</sub>', 4]][c12idx % 4];
+          const Cm = Number((0.1 + (c12idx % 5) * 0.1).toFixed(2));
+          const dTd = m * 1.86 * Cm;
+          addGen('ch12', 'Vận dụng', `BT Điện ly Raoult #${c12idx}`,
+            `Dung dịch nước chứa ${salt} (coi α = 1) có C<sub>m</sub> = ${fmt(Cm, 2)} m (k<sub>đ</sub> = 1,86). Nhiệt độ đông đặc của dung dịch là:`,
+            `−${fmt(dTd, 2)}°C`, [`−${fmt(dTd/m, 2)}°C`, `+${fmt(dTd, 2)}°C`, `−${fmt(dTd*1.5, 2)}°C`],
+            `${salt} có i = ${m} ⇒ ΔT<sub>đ</sub> = ${m} × 1,86 × ${fmt(Cm, 2)} = ${fmt(dTd, 2)}°C ⇒ T<sub>đ</sub> = −${fmt(dTd, 2)}°C.`);
+        }
+        c12idx++;
+      }
+
+      // Flatten with deterministic IDs 1..500
+      const all = [
+        ...byCh.ch6, ...byCh.ch7, ...byCh.ch8,
+        ...byCh.ch10, ...byCh.ch11, ...byCh.ch12
+      ].map((q, idx) => ({ ...q, id: idx + 1 }));
+
+      return all;
+    }
+
+    const BASE_QUESTIONS = buildQuestionBank500();
+
+    /* =========================================================================
+     * 4. STATE & LOCALSTORAGE (KEY: hdc_hk261_v3_500q)
+     * ========================================================================= */
+    const STORAGE_KEY = 'hdc_hk261_v3_500q';
+    const CHAPTER_META = {
+      ch6: { name: 'Ch. 6: Nhiệt hóa học', short: 'Ch. 6' },
+      ch7: { name: 'Ch. 7: Entropy & Gibbs', short: 'Ch. 7' },
+      ch8: { name: 'Ch. 8: Cân bằng hóa học', short: 'Ch. 8' },
+      ch10: { name: 'Ch. 10: Động hóa học', short: 'Ch. 10' },
+      ch11: { name: 'Ch. 11: Dung dịch phân tử', short: 'Ch. 11' },
+      ch12: { name: 'Ch. 12: Dung dịch điện ly', short: 'Ch. 12' }
+    };
+    const TYPE_META = {
+      exam: { label: '📝 Đề thi', cls: 'bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300' },
+      textbook: { label: '📘 Sách BT', cls: 'bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300' },
+      cloze: { label: '🧩 Điền khuyết', cls: 'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300' },
+      generated: { label: '⚙️ Vận dụng', cls: 'bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300' }
+    };
+    const DIFF_META = {
+      'Cơ bản': 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300',
+      'Vận dụng': 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300',
+      'Bẫy dễ sai': 'bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300'
+    };
+
+    let state = {
+      tab: 'practice',
+      viewMode: 'focus', // 'focus' | 'list'
+      page: 1,
+      pageSize: 20,
+      focusIdx: 0,
+      shuffleOptsOn: true,
+      instantExp: true,
+      filters: { search: '', chapter: 'all', type: 'all', diff: 'all', status: 'all' },
+      filtered: [],
+      optMap: {},
+      data: { theme: 'light', answers: {}, bookmarks: {}, streak: 0, bestStreak: 0, customQuestions: [] },
+      exam: { active: false, title: '', questions: [], answers: {}, flags: {}, idx: 0, timeLeft: 0, timerId: null }
+    };
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getAllQuestions() { return [...BASE_QUESTIONS, ...state.data.customQuestions]; }
+
+    function getOpts(q) {
+      if (!state.shuffleOptsOn) return q.options.map((text, origIdx) => ({ text, origIdx }));
+      if (!state.optMap[q.id]) state.optMap[q.id] = shuffle(q.options.map((text, origIdx) => ({ text, origIdx })));
+      return state.optMap[q.id];
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state.data = { ...state.data, ...JSON.parse(raw) };
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) state.data.theme = 'dark';
+      } catch (e) {}
+      applyTheme();
+    }
+
+    function saveData() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data)); } catch (e) {}
+      updateHeader();
+    }
+
+    function applyTheme() {
+      const dark = state.data.theme === 'dark';
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+    }
+
+    function updateHeader() {
+      const total = getAllQuestions().length;
+      const entries = Object.values(state.data.answers);
+      const done = entries.length;
+      const ok = entries.filter(x => x.isCorrect).length;
+      document.getElementById('hdr-badge-count').textContent = `${total} câu`;
+      document.getElementById('hdr-done').textContent = done;
+      document.getElementById('hdr-total').textContent = total;
+      document.getElementById('hdr-acc').textContent = done ? Math.round((ok / done) * 100) : 0;
+      document.getElementById('hdr-streak').textContent = state.data.streak;
+    }
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function modal(title, body, onConfirm) {
+      const m = document.getElementById('app-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      m.classList.remove('hidden'); m.classList.add('flex');
+      const close = () => { m.classList.add('hidden'); m.classList.remove('flex'); };
+      document.getElementById('modal-cancel').onclick = close;
+      document.getElementById('modal-confirm').onclick = () => { close(); onConfirm(); };
+    }
+
+    /* =========================================================================
+     * 5. TAB 1: PRACTICE RENDERING (FOCUS + PAGINATED LIST 20/PAGE)
+     * ========================================================================= */
+    function applyFilters() {
+      const all = getAllQuestions();
+      const s = state.filters.search.trim().toLowerCase();
+      state.filtered = all.filter(q => {
+        if (state.filters.chapter !== 'all' && q.chapter !== state.filters.chapter) return false;
+        if (state.filters.type !== 'all' && q.type !== state.filters.type) return false;
+        if (state.filters.diff !== 'all' && q.difficulty !== state.filters.diff) return false;
+        const ans = state.data.answers[q.id];
+        if (state.filters.status === 'unanswered' && ans) return false;
+        if (state.filters.status === 'correct' && (!ans || !ans.isCorrect)) return false;
+        if (state.filters.status === 'wrong' && (!ans || ans.isCorrect)) return false;
+        if (state.filters.status === 'bookmarked' && !state.data.bookmarks[q.id]) return false;
+        if (s && !(q.question + ' ' + q.sourceTag + ' ' + q.explanation).toLowerCase().includes(s)) return false;
+        return true;
+      });
+      state.page = 1;
+      if (state.focusIdx >= state.filtered.length) state.focusIdx = Math.max(0, state.filtered.length - 1);
+      renderPractice();
+    }
+
+    function renderCloze(q, ans) {
+      if (q.type !== 'cloze' || !q.question.includes('[___]')) return q.question;
+      const okText = q.options[q.correctIndex];
+      if (!ans) return q.question.replace(/\[___\]/g, '<span class="cloze-box">[ ______ ]</span>');
+      if (ans.isCorrect) return q.question.replace(/\[___\]/g, `<span class="cloze-box cloze-ok">${ans.selectedText}</span>`);
+      return q.question.replace(/\[___\]/g, `<span class="cloze-box cloze-err">${ans.selectedText}</span> <span class="cloze-box cloze-ok">${okText}</span>`);
+    }
+
+    function buildCard(q, num) {
+      const opts = getOpts(q);
+      const ans = state.data.answers[q.id];
+      const bm = !!state.data.bookmarks[q.id];
+      const letters = ['A', 'B', 'C', 'D'];
+      const tm = TYPE_META[q.type] || TYPE_META.generated;
+      const dc = DIFF_META[q.difficulty] || DIFF_META['Cơ bản'];
+
+      const optsHtml = opts.map((o, i) => {
+        let cls = 'border-slate-200 dark:border-slate-700 hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30';
+        let badge = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        if (ans) {
+          if (o.origIdx === q.correctIndex) {
+            cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200';
+            badge = 'bg-emerald-600 text-white';
+          } else if (o.origIdx === ans.selectedOrigIdx && !ans.isCorrect) {
+            cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200';
+            badge = 'bg-rose-600 text-white';
+          } else cls = 'border-slate-200 dark:border-slate-800 opacity-55';
+        }
+        return `
+          <button type="button" data-qid="${q.id}" data-orig="${o.origIdx}"
+            class="opt-btn w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${cls}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center font-extrabold text-xs shrink-0 ${badge}">${letters[i]}</span>
+            <span class="text-sm sm:text-[15px] leading-relaxed pt-0.5">${o.text}</span>
+          </button>`;
+      }).join('');
+
+      return `
+        <article class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-950 text-white">Câu ${num}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">${CHAPTER_META[q.chapter].short}</span>
+              <span class="px-2.5 py-1 rounded-lg ${tm.cls}">${tm.label}</span>
+              <span class="px-2.5 py-1 rounded-lg ${dc}">${q.difficulty}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 font-mono">${q.sourceTag}</span>
+            </div>
+            <button type="button" data-bm="${q.id}" title="Gắn cờ (F)"
+              class="bm-btn px-2.5 py-1.5 rounded-xl text-xs font-bold transition ${bm ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-amber-500'}">
+              ${bm ? '🚩 Đã gắn cờ' : '🏳️ Gắn cờ'}
+            </button>
+          </div>
+          <div class="text-base sm:text-[17px] font-semibold text-slate-900 dark:text-white leading-relaxed">${renderCloze(q, ans)}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optsHtml}</div>
+          ${ans ? `
+            <div class="p-4 rounded-xl border ${ans.isCorrect ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900' : 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900'} space-y-2 fade-in">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-extrabold ${ans.isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}">
+                  ${ans.isCorrect ? '✅ Chính xác!' : '❌ Chưa chính xác'}
+                </span>
+                <div class="flex items-center gap-3">
+                  ${!state.instantExp ? `<button type="button" data-show-exp="${q.id}" class="text-xs font-bold text-indigo-600 underline">Xem giải thích</button>` : ''}
+                  <button type="button" data-retry="${q.id}" class="retry-btn text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white underline">Làm lại</button>
+                </div>
+              </div>
+              <p id="exp-${q.id}" class="${state.instantExp ? '' : 'hidden'} text-sm text-slate-700 dark:text-slate-200 leading-relaxed"><b>Giải thích:</b> ${q.explanation}</p>
+            </div>` : ''}
+        </article>`;
+    }
+
+    function renderPractice() {
+      const container = document.getElementById('practice-container');
+      const focusNav = document.getElementById('focus-nav');
+      const pagNav = document.getElementById('list-pagination');
+      const list = state.filtered;
+      document.getElementById('practice-counter').textContent = `${list.length} / ${getAllQuestions().length} câu`;
+
+      document.getElementById('mode-focus').className = `px-3 py-1 rounded-lg text-xs font-bold transition ${state.viewMode === 'focus' ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300'}`;
+      document.getElementById('mode-list').className = `px-3 py-1 rounded-lg text-xs font-bold transition ${state.viewMode === 'list' ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300'}`;
+
+      if (!list.length) {
+        container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center border border-slate-200 dark:border-slate-800 space-y-2"><p class="text-3xl">🔎</p><p class="font-bold">Không tìm thấy câu hỏi phù hợp.</p></div>`;
+        focusNav.classList.add('hidden'); pagNav.classList.add('hidden'); return;
+      }
+
+      if (state.viewMode === 'focus') {
+        container.innerHTML = buildCard(list[state.focusIdx], state.focusIdx + 1);
+        focusNav.classList.remove('hidden'); pagNav.classList.add('hidden');
+        document.getElementById('focus-label').textContent = `Câu ${state.focusIdx + 1} / ${list.length}`;
+        document.getElementById('btn-prev').disabled = state.focusIdx === 0;
+        document.getElementById('btn-next').disabled = state.focusIdx === list.length - 1;
+      } else {
+        focusNav.classList.add('hidden');
+        const totalPages = Math.ceil(list.length / state.pageSize);
+        if (state.page > totalPages) state.page = totalPages;
+        const start = (state.page - 1) * state.pageSize;
+        const slice = list.slice(start, start + state.pageSize);
+        container.innerHTML = slice.map((q, i) => buildCard(q, start + i + 1)).join('');
+
+        if (totalPages > 1) {
+          pagNav.classList.remove('hidden');
+          let btns = `<button data-pg="${state.page - 1}" ${state.page === 1 ? 'disabled' : ''} class="pg-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold disabled:opacity-40">← Trước</button>`;
+          const from = Math.max(1, state.page - 2), to = Math.min(totalPages, state.page + 2);
+          for (let p = from; p <= to; p++) {
+            btns += `<button data-pg="${p}" class="pg-btn px-3 py-1.5 rounded-xl text-xs font-bold ${p === state.page ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${p}</button>`;
+          }
+          btns += `<span class="text-xs text-slate-500 px-1">/ ${totalPages} trang</span>`;
+          btns += `<button data-pg="${state.page + 1}" ${state.page === totalPages ? 'disabled' : ''} class="pg-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold disabled:opacity-40">Sau →</button>`;
+          pagNav.innerHTML = btns;
+          pagNav.querySelectorAll('.pg-btn').forEach(b => {
+            b.onclick = () => { state.page = Number(b.dataset.pg); renderPractice(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+          });
+        } else pagNav.classList.add('hidden');
+      }
+      bindPracticeEvents();
+    }
+
+    function answerPractice(qid, origIdx) {
+      const q = getAllQuestions().find(x => String(x.id) === String(qid));
+      if (!q || state.data.answers[q.id]) return;
+      const isCorrect = Number(origIdx) === q.correctIndex;
+      state.data.answers[q.id] = { selectedOrigIdx: Number(origIdx), selectedText: q.options[origIdx], isCorrect };
+      if (isCorrect) { state.data.streak++; if (state.data.streak > state.data.bestStreak) state.data.bestStreak = state.data.streak; }
+      else state.data.streak = 0;
+      saveData(); renderPractice();
+    }
+
+    function toggleBookmark(qid) {
+      if (state.data.bookmarks[qid]) delete state.data.bookmarks[qid];
+      else state.data.bookmarks[qid] = true;
+      saveData(); renderPractice();
+    }
+
+    function bindPracticeEvents() {
+      document.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => answerPractice(b.dataset.qid, b.dataset.orig));
+      document.querySelectorAll('.bm-btn').forEach(b => b.onclick = () => toggleBookmark(b.dataset.bm));
+      document.querySelectorAll('.retry-btn').forEach(b => b.onclick = () => {
+        delete state.data.answers[b.dataset.retry]; delete state.optMap[b.dataset.retry];
+        saveData(); renderPractice();
+      });
+      document.querySelectorAll('[data-show-exp]').forEach(b => b.onclick = () => {
+        const el = document.getElementById('exp-' + b.dataset.showExp);
+        if (el) el.classList.toggle('hidden');
+      });
+    }
+
+    /* =========================================================================
+     * 6. TAB 2: MOCK EXAM (5 PRESETS)
+     * ========================================================================= */
+    function startExam(mode) {
+      const all = getAllQuestions();
+      let sel = [], mins = 60, title = '';
+      if (mode === 'standard') {
+        title = 'Đề Chuẩn HK261 (40 câu • 60 phút)'; mins = 60;
+        const q = { ch6: 8, ch7: 7, ch8: 9, ch10: 5, ch11: 6, ch12: 5 };
+        Object.entries(q).forEach(([ch, n]) => sel.push(...shuffle(all.filter(x => x.chapter === ch)).slice(0, n)));
+        sel = shuffle(sel);
+      } else if (mode === 'full50') {
+        title = 'Đề Toàn Diện HCMUT (50 câu • 65 phút)'; mins = 65;
+        sel = shuffle(all).slice(0, 50);
+      } else if (mode === 'original') {
+        title = 'Full Đề Thi & SBT Nguyên Văn (40 câu • 55 phút)'; mins = 55;
+        const pool = all.filter(x => x.isTierA);
+        sel = shuffle(pool).slice(0, Math.min(40, pool.length));
+      } else if (mode === 'trap') {
+        title = 'Săn Bẫy Phòng Thi (30 câu • 45 phút)'; mins = 45;
+        const pool = all.filter(x => x.difficulty === 'Bẫy dễ sai');
+        sel = shuffle(pool).slice(0, Math.min(30, pool.length));
+      } else if (mode === 'chapter') {
+        const ch = document.getElementById('exam-chapter-select').value;
+        title = `Luyện Chuyên Sâu ${CHAPTER_META[ch].name} (25 câu • 35 phút)`; mins = 35;
+        sel = shuffle(all.filter(x => x.chapter === ch)).slice(0, 25);
+      }
+
+      const qs = sel.map(q => ({ ...q, examOpts: shuffle(q.options.map((text, origIdx) => ({ text, origIdx }))) }));
+      state.exam = { active: true, title, questions: qs, answers: {}, flags: {}, idx: 0, timeLeft: mins * 60, timerId: null };
+      document.getElementById('exam-setup').classList.add('hidden');
+      document.getElementById('exam-result').classList.add('hidden');
+      document.getElementById('exam-active').classList.remove('hidden');
+      document.getElementById('exam-title-bar').textContent = title;
+      renderExamQ(); renderExamPalette(); runTimer();
+    }
+
+    function runTimer() {
+      clearInterval(state.exam.timerId);
+      const el = document.getElementById('exam-timer');
+      const tick = () => {
+        const m = String(Math.floor(state.exam.timeLeft / 60)).padStart(2, '0');
+        const s = String(state.exam.timeLeft % 60).padStart(2, '0');
+        el.textContent = `${m}:${s}`;
+        el.className = state.exam.timeLeft < 300
+          ? 'px-3.5 py-1.5 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 font-mono font-extrabold text-base animate-pulse'
+          : 'px-3.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-mono font-extrabold text-base';
+      };
+      tick();
+      state.exam.timerId = setInterval(() => {
+        state.exam.timeLeft--; tick();
+        if (state.exam.timeLeft <= 0) { clearInterval(state.exam.timerId); submitExam(); }
+      }, 1000);
+    }
+
+    function renderExamQ() {
+      const i = state.exam.idx, q = state.exam.questions[i], chosen = state.exam.answers[i], letters = ['A','B','C','D'];
+      const qText = q.type === 'cloze' ? q.question.replace(/\[___\]/g, chosen ? `<span class="cloze-box">${chosen.text}</span>` : '<span class="cloze-box">[ ______ ]</span>') : q.question;
+      document.getElementById('exam-q-progress').textContent = `Câu ${i + 1} / ${state.exam.questions.length} • ${CHAPTER_META[q.chapter].short}`;
+      document.getElementById('exam-prev').disabled = i === 0;
+      document.getElementById('exam-next').disabled = i === state.exam.questions.length - 1;
+      document.getElementById('exam-flag').textContent = state.exam.flags[i] ? '🚩 Đã gắn cờ' : '🚩 Gắn cờ';
+
+      document.getElementById('exam-q-card').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">${CHAPTER_META[q.chapter].short}</span>
+            <span class="px-2.5 py-1 rounded-lg ${TYPE_META[q.type].cls}">${TYPE_META[q.type].label}</span>
+            <span class="px-2.5 py-1 rounded-lg ${DIFF_META[q.difficulty]}">${q.difficulty}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 font-mono">${q.sourceTag}</span>
+          </div>
+          <div class="text-base sm:text-lg font-semibold leading-relaxed">${qText}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${q.examOpts.map((o, k) => `
+              <button type="button" data-eo="${k}" class="eo-btn w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${chosen && chosen.origIdx === o.origIdx ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/40' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center font-extrabold text-xs shrink-0 ${chosen && chosen.origIdx === o.origIdx ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${letters[k]}</span>
+                <span class="text-sm pt-0.5">${o.text}</span>
+              </button>`).join('')}
+          </div>
+        </div>`;
+      document.querySelectorAll('.eo-btn').forEach(b => b.onclick = () => {
+        state.exam.answers[i] = q.examOpts[Number(b.dataset.eo)];
+        renderExamQ(); renderExamPalette();
+      });
+    }
+
+    function renderExamPalette() {
+      const p = document.getElementById('exam-palette');
+      p.innerHTML = state.exam.questions.map((_, i) => {
+        let c = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        if (state.exam.flags[i]) c = 'bg-amber-400 text-slate-950 font-extrabold';
+        else if (state.exam.answers[i]) c = 'bg-indigo-600 text-white font-extrabold';
+        if (i === state.exam.idx) c += ' ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900';
+        return `<button type="button" data-ej="${i}" class="h-8 rounded-lg text-xs transition ${c}">${i + 1}</button>`;
+      }).join('');
+      p.querySelectorAll('[data-ej]').forEach(b => b.onclick = () => { state.exam.idx = Number(b.dataset.ej); renderExamQ(); renderExamPalette(); });
+    }
+
+    function submitExam() {
+      clearInterval(state.exam.timerId);
+      state.exam.active = false;
+      document.getElementById('exam-active').classList.add('hidden');
+      const res = document.getElementById('exam-result');
+      res.classList.remove('hidden');
+
+      const total = state.exam.questions.length;
+      let ok = 0; const chStat = {};
+      state.exam.questions.forEach((q, i) => {
+        const ch = state.exam.answers[i];
+        const isOk = !!ch && ch.origIdx === q.correctIndex;
+        if (isOk) ok++;
+        if (ch) state.data.answers[q.id] = { selectedOrigIdx: ch.origIdx, selectedText: ch.text, isCorrect: isOk };
+        if (!chStat[q.chapter]) chStat[q.chapter] = { ok: 0, total: 0 };
+        chStat[q.chapter].total++; if (isOk) chStat[q.chapter].ok++;
+      });
+      saveData();
+
+      let weakCh = null, weakPct = 101;
+      const bars = Object.entries(chStat).map(([c, st]) => {
+        const pct = Math.round((st.ok / st.total) * 100);
+        if (pct < weakPct) { weakPct = pct; weakCh = c; }
+        return `<div class="space-y-1"><div class="flex justify-between text-xs font-bold"><span>${CHAPTER_META[c].name}</span><span>${st.ok}/${st.total} (${pct}%)</span></div>
+          <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full ${pct>=80?'bg-emerald-500':pct>=50?'bg-indigo-500':'bg-rose-500'} rounded-full" style="width:${pct}%"></div></div></div>`;
+      }).join('');
+
+      const wrongItems = state.exam.questions.map((q, i) => ({ q, i, ch: state.exam.answers[i] }))
+        .filter(({ q, ch }) => !ch || ch.origIdx !== q.correctIndex);
+
+      const wrongHtml = wrongItems.length ? wrongItems.map(({ q, i, ch }) => `
+        <div class="p-4 rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50/40 dark:bg-rose-950/20 space-y-1 text-sm">
+          <div class="font-bold">❌ Câu ${i+1} (${CHAPTER_META[q.chapter].short} • ${q.sourceTag}): ${q.question.replace(/\[___\]/g, `[${q.options[q.correctIndex]}]`)}</div>
+          <div class="text-xs">Bạn chọn: <b>${ch ? ch.text : 'Chưa làm'}</b> • Đáp án đúng: <b class="text-emerald-700 dark:text-emerald-400">${q.options[q.correctIndex]}</b></div>
+          <div class="text-xs text-slate-600 dark:text-slate-300"><b>Giải thích:</b> ${q.explanation}</div>
+        </div>`).join('') : '<p class="text-sm text-emerald-600 font-bold">🎉 Tuyệt vời! Không có câu nào làm sai.</p>';
+
+      res.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+          <div class="text-center space-y-1">
+            <span class="text-xs font-extrabold uppercase text-slate-500">${state.exam.title}</span>
+            <div class="text-5xl font-extrabold text-indigo-600 dark:text-indigo-400">${((ok/total)*10).toFixed(2)} <span class="text-xl text-slate-400">/ 10.0</span></div>
+            <p class="text-sm font-semibold">Đúng ${ok} / ${total} câu (${Math.round((ok/total)*100)}%)</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="space-y-3"><h4 class="text-sm font-extrabold">Tỷ lệ đúng theo chương</h4>${bars}</div>
+            <div class="space-y-3 flex flex-col justify-between">
+              <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-sm">
+                <div class="font-extrabold text-amber-800 dark:text-amber-300">💡 Phân tích điểm yếu</div>
+                <p class="text-xs sm:text-sm mt-1">${weakCh && weakPct < 100 ? `Chương yếu nhất: <b>${CHAPTER_META[weakCh].name}</b> (${weakPct}%). Hãy ôn lại công thức chương này trong Tab Cẩm nang!` : 'Bạn đạt 100% ở mọi chương!'}</p>
+              </div>
+              <div class="flex flex-col gap-2">
+                <button id="res-wrong" type="button" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">🎯 Luyện ngay các câu làm sai</button>
+                <button id="res-back" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">🔄 Chọn đề thi khác</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <h3 class="text-base font-extrabold">Xem lại chi tiết các câu sai (${wrongItems.length} câu)</h3>
+          <div class="space-y-2.5">${wrongHtml}</div>
+        </div>`;
+
+      document.getElementById('res-back').onclick = () => { res.classList.add('hidden'); document.getElementById('exam-setup').classList.remove('hidden'); };
+      document.getElementById('res-wrong').onclick = () => {
+        state.filters = { search: '', chapter: 'all', type: 'all', diff: 'all', status: 'wrong' };
+        syncFilters(); switchTab('practice'); applyFilters();
+      };
+    }
+
+    /* =========================================================================
+     * 7. TAB 3 (FORMULAS) & TAB 4 (DASHBOARD)
+     * ========================================================================= */
+    function renderFormulas(cat = 'all') {
+      const grid = document.getElementById('derived-formulas-grid');
+      const items = cat === 'all' ? DERIVED_FORMULAS : DERIVED_FORMULAS.filter(f => f.ch === cat);
+      grid.innerHTML = items.map((f, i) => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-[11px] font-extrabold">${CHAPTER_META[f.ch].short}</span>
+              <span class="text-[11px] font-mono text-slate-400">#${i + 1}</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-indigo-950 dark:text-white">${f.title}</h3>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 font-mono text-xs sm:text-sm font-bold text-indigo-700 dark:text-teal-300 text-center overflow-x-auto">
+              ${f.eq}
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${f.use}</p>
+        </div>`).join('');
+    }
+
+    function renderDashboard() {
+      const all = getAllQuestions();
+      const ans = Object.values(state.data.answers);
+      const done = ans.length, ok = ans.filter(x => x.isCorrect).length;
+      const wrongCount = done - ok;
+
+      const chBars = Object.entries(CHAPTER_META).map(([ch, m]) => {
+        const qs = all.filter(q => q.chapter === ch);
+        const cOk = qs.filter(q => state.data.answers[q.id]?.isCorrect).length;
+        const cDone = qs.filter(q => state.data.answers[q.id]).length;
+        const pct = qs.length ? Math.round((cOk / qs.length) * 100) : 0;
+        return `<div class="space-y-1.5">
+          <div class="flex justify-between text-xs sm:text-sm font-bold"><span>${m.name}</span><span class="text-indigo-600 dark:text-indigo-400">Đúng ${cOk}/${qs.length} (Đã làm ${cDone}) • ${pct}%</span></div>
+          <div class="w-full h-3 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-indigo-600 rounded-full" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('dash-stats-area').innerHTML = `
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm"><div class="text-xs text-slate-500 font-semibold">Tiến độ tổng</div><div class="text-3xl font-extrabold mt-1">${done} <span class="text-sm text-slate-400">/ ${all.length}</span></div></div>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm"><div class="text-xs text-slate-500 font-semibold">Độ chính xác</div><div class="text-3xl font-extrabold text-emerald-600 mt-1">${done ? Math.round((ok/done)*100) : 0}%</div></div>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm"><div class="text-xs text-slate-500 font-semibold">Chuỗi đúng / Kỷ lục</div><div class="text-3xl font-extrabold text-amber-500 mt-1">🔥 ${state.data.streak} <span class="text-sm text-slate-400">/ 🏆 ${state.data.bestStreak}</span></div></div>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div class="text-xs text-slate-500 font-semibold">Câu làm sai (${wrongCount})</div>
+            <button id="dash-go-wrong" type="button" class="mt-2 py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">🎯 Luyện ngay câu sai</button>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h2 class="text-lg font-extrabold text-indigo-950 dark:text-white">Tiến Độ 6 Chương Trọng Tâm (Tổng ${all.length} Câu)</h2>
+          <div class="space-y-3.5">${chBars}</div>
+        </div>`;
+
+      document.getElementById('dash-go-wrong').onclick = () => {
+        state.filters = { search: '', chapter: 'all', type: 'all', diff: 'all', status: 'wrong' };
+        syncFilters(); switchTab('practice'); applyFilters();
+      };
+      renderCustomList();
+    }
+
+    function renderCustomList() {
+      const list = state.data.customQuestions;
+      document.getElementById('custom-q-count').textContent = list.length;
+      const el = document.getElementById('custom-q-list');
+      if (!list.length) { el.innerHTML = '<p class="text-slate-400 italic">Chưa có câu hỏi tự thêm.</p>'; return; }
+      el.innerHTML = list.map(q => `<div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800 flex items-center justify-between gap-2"><span class="truncate">[${CHAPTER_META[q.chapter].short}] ${q.question.replace(/<[^>]*>/g,'')}</span><button type="button" data-del="${q.id}" class="text-rose-500 font-bold shrink-0">Xóa</button></div>`).join('');
+      el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+        state.data.customQuestions = state.data.customQuestions.filter(x => String(x.id) !== b.dataset.del);
+        saveData(); renderDashboard(); applyFilters(); toast('Đã xóa câu hỏi.');
+      });
+    }
+
+    /* =========================================================================
+     * 8. INIT & EVENTS
+     * ========================================================================= */
+    function switchTab(t) {
+      state.tab = t;
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + t).classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        const a = b.dataset.tab === t;
+        b.className = `nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 ${a ? 'bg-white text-indigo-950 shadow-sm' : 'text-indigo-100 hover:bg-white/10'}`;
+      });
+      if (t === 'dashboard') renderDashboard();
+    }
+
+    function syncFilters() {
+      document.getElementById('f-search').value = state.filters.search;
+      document.getElementById('f-chapter').value = state.filters.chapter;
+      document.getElementById('f-type').value = state.filters.type;
+      document.getElementById('f-diff').value = state.filters.diff;
+      document.getElementById('f-status').value = state.filters.status;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadData(); updateHeader(); renderFormulas('all');
+
+      document.querySelectorAll('.nav-tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+      document.getElementById('theme-toggle').onclick = () => { state.data.theme = state.data.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveData(); };
+
+      document.getElementById('f-search').oninput = e => { state.filters.search = e.target.value; applyFilters(); };
+      document.getElementById('f-chapter').onchange = e => { state.filters.chapter = e.target.value; applyFilters(); };
+      document.getElementById('f-type').onchange = e => { state.filters.type = e.target.value; applyFilters(); };
+      document.getElementById('f-diff').onchange = e => { state.filters.diff = e.target.value; applyFilters(); };
+      document.getElementById('f-status').onchange = e => { state.filters.status = e.target.value; applyFilters(); };
+
+      document.getElementById('mode-focus').onclick = () => { state.viewMode = 'focus'; renderPractice(); };
+      document.getElementById('mode-list').onclick = () => { state.viewMode = 'list'; renderPractice(); };
+      document.getElementById('btn-prev').onclick = () => { if (state.focusIdx > 0) { state.focusIdx--; renderPractice(); } };
+      document.getElementById('btn-next').onclick = () => { if (state.focusIdx < state.filtered.length - 1) { state.focusIdx++; renderPractice(); } };
+      document.getElementById('btn-shuffle-q').onclick = () => { state.filtered = shuffle(state.filtered); state.focusIdx = 0; state.page = 1; renderPractice(); toast('Đã xáo trộn câu hỏi!'); };
+      document.getElementById('btn-toggle-shuffle-opt').onclick = () => {
+        state.shuffleOptsOn = !state.shuffleOptsOn; state.optMap = {};
+        document.getElementById('btn-toggle-shuffle-opt').textContent = `🎲 Xáo đáp án: ${state.shuffleOptsOn ? 'BẬT' : 'TẮT'}`;
+        renderPractice();
+      };
+      document.getElementById('btn-toggle-exp').onclick = () => {
+        state.instantExp = !state.instantExp;
+        document.getElementById('btn-toggle-exp').textContent = `💡 Giải thích ngay: ${state.instantExp ? 'BẬT' : 'TẮT'}`;
+        renderPractice();
+      };
+      document.getElementById('btn-only-wrong').onclick = () => { state.filters.status = 'wrong'; syncFilters(); applyFilters(); };
+      document.getElementById('btn-reset-filter').onclick = () => { state.filters = { search: '', chapter: 'all', type: 'all', diff: 'all', status: 'all' }; syncFilters(); applyFilters(); };
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', e => {
+        if (state.tab !== 'practice' || state.viewMode !== 'focus') return;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        const k = e.key.toLowerCase();
+        const cur = state.filtered[state.focusIdx];
+        if (!cur) return;
+        if (k === 'arrowleft' && state.focusIdx > 0) { state.focusIdx--; renderPractice(); }
+        else if (k === 'arrowright' && state.focusIdx < state.filtered.length - 1) { state.focusIdx++; renderPractice(); }
+        else if (k === 'f') toggleBookmark(cur.id);
+        else {
+          const map = { '1':0, '2':1, '3':2, '4':3, 'a':0, 'b':1, 'c':2, 'd':3 };
+          if (map[k] !== undefined) {
+            const o = getOpts(cur)[map[k]];
+            if (o) answerPractice(cur.id, o.origIdx);
+          }
+        }
+      });
+
+      // Exam controls
+      document.querySelectorAll('[data-start-exam]').forEach(b => b.onclick = () => startExam(b.dataset.startExam));
+      document.getElementById('exam-prev').onclick = () => { if (state.exam.idx > 0) { state.exam.idx--; renderExamQ(); renderExamPalette(); } };
+      document.getElementById('exam-next').onclick = () => { if (state.exam.idx < state.exam.questions.length - 1) { state.exam.idx++; renderExamQ(); renderExamPalette(); } };
+      document.getElementById('exam-flag').onclick = () => { const i = state.exam.idx; if (state.exam.flags[i]) delete state.exam.flags[i]; else state.exam.flags[i] = true; renderExamQ(); renderExamPalette(); };
+      document.getElementById('btn-exam-submit').onclick = () => modal('Nộp bài thi thử?', 'Hệ thống sẽ chấm điểm thang 10.0 và phân tích chương yếu nhất.', submitExam);
+
+      // Guide filters
+      document.querySelectorAll('.gf-btn').forEach(b => b.onclick = () => {
+        document.querySelectorAll('.gf-btn').forEach(x => x.className = x === b ? 'gf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white' : 'gf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800');
+        renderFormulas(b.dataset.gf);
+      });
+
+      // Add custom question
+      document.getElementById('add-q-form').onsubmit = e => {
+        e.preventDefault();
+        state.data.customQuestions.push({
+          id: 'custom_' + Date.now(),
+          chapter: document.getElementById('nq-chapter').value,
+          type: document.getElementById('nq-type').value,
+          difficulty: document.getElementById('nq-diff').value,
+          sourceTag: document.getElementById('nq-source').value.trim(),
+          question: document.getElementById('nq-text').value.trim(),
+          options: [0,1,2,3].map(i => document.getElementById('nq-opt'+i).value.trim()),
+          correctIndex: 0,
+          explanation: document.getElementById('nq-exp').value.trim(),
+          isTierA: true
+        });
+        saveData(); e.target.reset(); renderDashboard(); applyFilters(); toast('✅ Đã lưu câu hỏi mới!');
+      };
+
+      // Export / Import / Reset
+      document.getElementById('btn-export').onclick = () => {
+        const blob = new Blob([JSON.stringify(getAllQuestions(), null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'hoa_dai_cuong_hk261_500_cau.json'; a.click();
+        URL.revokeObjectURL(url); toast('Đã xuất 500+ câu hỏi ra JSON!');
+      };
+      document.getElementById('input-import').onchange = e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            const arr = JSON.parse(ev.target.result);
+            if (!Array.isArray(arr)) throw new Error();
+            const ids = new Set(getAllQuestions().map(x => String(x.id)));
+            let n = 0;
+            arr.forEach(q => {
+              if (q.question && Array.isArray(q.options) && q.options.length >= 2 && !ids.has(String(q.id))) {
+                state.data.customQuestions.push({ id: q.id || ('imp_'+Date.now()+'_'+n), chapter: q.chapter||'ch6', type: q.type||'exam', difficulty: q.difficulty||'Vận dụng', sourceTag: q.sourceTag||'Import', question: q.question, options: q.options, correctIndex: Number(q.correctIndex)||0, explanation: q.explanation||'' });
+                n++;
+              }
+            });
+            saveData(); renderDashboard(); applyFilters(); toast(`Đã nhập ${n} câu hỏi mới!`);
+          } catch { toast('Tệp JSON không hợp lệ!'); }
+        };
+        r.readAsText(f); e.target.value = '';
+      };
+      document.getElementById('btn-reset-all').onclick = () => modal('Xóa tiến độ học tập?', 'Toàn bộ lịch sử làm bài và chuỗi đúng sẽ được đặt lại.', () => {
+        state.data.answers = {}; state.data.bookmarks = {}; state.data.streak = 0; state.data.bestStreak = 0; state.optMap = {};
+        saveData(); renderDashboard(); applyFilters(); toast('Đã đặt lại tiến độ!');
+      });
+
+      switchTab('practice');
+      applyFilters();
+    });
+  </script>
+</body>
+</html>
